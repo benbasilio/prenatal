@@ -222,8 +222,8 @@ body.viewonly main .card{opacity:.96}
   .side .sticky{position:static;max-height:none;overflow:visible}
   #mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:10px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-weight:600;border:0;border-radius:0;min-height:58px;width:100%;text-align:left}
   #mbarDot{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--tint);color:var(--accent-ink,var(--accent));font-variant-numeric:tabular-nums}
-  .card{scroll-margin-top:calc(104px + env(safe-area-inset-top))}
-  html{scroll-padding-top:calc(108px + env(safe-area-inset-top))}
+  .card{scroll-margin-top:calc(124px + env(safe-area-inset-top))}
+  html{scroll-padding-top:calc(128px + env(safe-area-inset-top))}
   #signBtn{font-size:13px;padding:6px 12px;min-height:40px;white-space:nowrap}#signBtn .sbFull{display:none}#signBtn .sbShort{display:inline}
 }
 @media (max-width:600px){
@@ -443,8 +443,8 @@ details.grp .items .chk:last-child{border-bottom:0}
 /* printable previews always render as true white paper even in Dark Mode */
 .sheet,.letter{background:#fff!important;color:#000!important}
 @media (max-width:860px){
-  header.top{padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));flex-wrap:nowrap;position:relative;z-index:3}
-  body.compact header.top{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:6px}
+  header.top{padding:12px 14px;padding-top:calc(20px + env(safe-area-inset-top));flex-wrap:nowrap;position:relative;z-index:3}
+  body.compact header.top{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:10px}
   header.top .logo{height:32px}
   header.top .h1rest{display:none}
   #moreBtn,#themeBtn{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--tint);color:var(--accent-ink);font-size:20px;line-height:1}
@@ -527,7 +527,6 @@ body.dash-open #dashView{display:block}
 .db-tabs button{background:none;color:var(--muted);border:0;border-radius:8px;padding:6px 13px;min-height:34px;font-size:13px;font-weight:600;white-space:nowrap}
 .db-tabs button.on{background:var(--seg-on);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .db-tabs button:hover:not(.on){background:rgba(128,128,128,.12)!important;color:var(--ink)}
-.db-new{min-height:38px;padding:6px 14px;font-size:13px;font-weight:600;border-radius:10px}
 .db-ref{width:38px;height:38px;min-height:38px;padding:0;border-radius:10px;flex:none}
 .db-ref.spin svg{animation:dbSpin .8s linear infinite}
 @keyframes dbSpin{to{transform:rotate(360deg)}}
@@ -710,11 +709,10 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
   .db-head{flex-direction:column;align-items:stretch;gap:8px}
   .db-brand{justify-content:space-between}
   .db-brand h2{font-size:18px}
-  .db-nav{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
-  .db-tabs{grid-column:1/-1;grid-row:1;width:100%}
+  .db-nav{display:flex;align-items:center;gap:8px;width:100%}
+  .db-tabs{flex:1;min-width:0}
   .db-tabs button{flex:1;padding:6px 8px;font-size:12.5px}
-  .db-new{grid-column:1;grid-row:2;width:100%}
-  .db-ref{grid-column:2;grid-row:2}
+  .db-ref{flex:none}
   .db-flt{flex-direction:column;align-items:stretch}
   .db-search{flex:none;width:100%}
   .db-sels{display:grid;grid-template-columns:1fr 1fr;flex:none;width:100%}
@@ -727,8 +725,11 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
 @media (max-width:440px){
   #dashBtn .dbFull{display:none}
   #dashBtn .dbShort{display:inline}
-  header.top{gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+  header.top{gap:7px;padding:12px 12px;padding-top:calc(22px + env(safe-area-inset-top))}
   header.top h1{font-size:14.5px}
+}
+@media (display-mode:standalone) and (max-width:860px){
+  header.top,body.compact header.top{padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:12px}
 }
 </style>
 <style id="pageSize">@page{size:4in 6in;margin:0}</style>
@@ -1066,7 +1067,6 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
         <button type="button" role="tab" data-dbtab="visits" aria-selected="false">Visits</button>
       </div>
       <button type="button" class="ghost db-ref" id="dbRefresh" aria-label="Refresh tracker data" title="Refresh tracker data"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
-      <button type="button" class="db-new" id="dbNewBtn">+ New Patient</button>
     </div>
   </div>
   <div class="db-meta" id="dbMeta"></div>
@@ -4031,7 +4031,7 @@ if(CLOUD.on){
 
 /* EHR import: emr-prenatal-bridge.user.js (Tampermonkey, local file only) dispatches this event. */
 const brgyKey=s=>String(s||"").toLowerCase().replace(/\(.*?\)/g,"").replace(/\b[a-z]\.\s*/g,"").replace(/[^a-z]/g,""); // "Atilano L. Ricardo" = "Atilano Ricardo"
-function ehrToast(msg,warn){let t=$("ehrToast");if(!t){t=document.createElement("div");t.id="ehrToast";t.style.cssText="position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;padding:8px 14px;border-radius:8px;font:600 14px system-ui;color:#fff;box-shadow:0 2px 8px #0004";document.body.appendChild(t);}
+function ehrToast(msg,warn){let t=$("ehrToast");if(!t){t=document.createElement("div");t.id="ehrToast";t.style.cssText="position:fixed;top:calc(24px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;padding:8px 14px;border-radius:8px;font:600 14px system-ui;color:#fff;box-shadow:0 2px 8px #0004";document.body.appendChild(t);}
   t.style.background=warn?"#c62828":"#1565c0";t.textContent=msg;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",6000);}
 window.addEventListener("prenatal-ehr",e=>{
   const p=e.detail||{}; if(!p.name)return;
@@ -4673,7 +4673,6 @@ function dashToggle(){DASH.open?dashClose():dashOpen();}
 // Wire Dashboard UI interactions
 if($("dashView")){
   $("dbRefresh").onclick=()=>dashLoad(true);
-  $("dbNewBtn").onclick=()=>{if(!confirmLeave())return; dashClose(); setView(null); $("clearBtn").onclick(); DIRTY=false; ehrToast("Blank form for a new patient");};
   $("dbQ").addEventListener("input",e=>{DASH.q=e.target.value; dashRender();});
   $("dbBrgy").addEventListener("change",e=>{DASH.brgy=e.target.value; dashRender();});
   $("dbStatus").addEventListener("change",e=>{DASH.status=e.target.value; dashRender();});
