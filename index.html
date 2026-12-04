@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Prenatal Screening">
 <title>Prenatal Screening — Bagac Rural Health Unit</title>
 <script src="jspdf.umd.min.js"></script>
@@ -104,7 +104,7 @@ textarea.summary{font-family:Consolas,monospace;font-size:12.5px;min-height:130p
 .row:has(>#lmp){align-items:stretch}.row:has(>#lmp)>#lmpQ{min-height:0;height:auto}
 .ppOnly{display:none}
 body.pp .ppOnly{display:block}
-body.pp #s3,body.pp #pastWrap,body.pp #s5,body.pp #s6,body.pp label.f:has(#loc),body.pp #pvWrap,body.pp label.f:has(#wt0),body.pp label.f:has(#htCmRow),body.pp label.f:has(#bmiBox),body.pp #bmiOut,body.pp label.f:has(#fht),body.pp #fhWrap,body.pp #fhNoteWrap,body.pp #planPanel,body.pp .panel:has(#aspBox),body.pp #tdWrap,body.pp #dwWrap,body.pp #labsBody tr:has([data-id="lutz"]),body.pp #labsBody tr:has([data-id="cas"]),body.pp #labsBody tr:has([data-id="ict"]),body.pp #labsBody tr:has(#eutzRo){display:none!important}
+body.pp #s3,body.pp #pastWrap,body.pp #s5,body.pp #s6,body.pp label.f:has(#loc),body.pp label.f:has(#wt0),body.pp label.f:has(#htCmRow),body.pp label.f:has(#bmiBox),body.pp #bmiOut,body.pp label.f:has(#fht),body.pp #fhWrap,body.pp #fhNoteWrap,body.pp #planPanel,body.pp .panel:has(#aspBox),body.pp #tdWrap,body.pp #dwWrap,body.pp #labsBody tr:has([data-id="lutz"]),body.pp #labsBody tr:has([data-id="cas"]),body.pp #labsBody tr:has([data-id="ict"]),body.pp #labsBody tr:has(#eutzRo){display:none!important}
 .ppSub{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
 .ppSub h3{font-size:13.5px;margin:0 0 8px;color:var(--accent-ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sub{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px}
@@ -189,7 +189,7 @@ input,select,textarea{min-width:0;max-width:100%}
 @media (max-width:860px){body{touch-action:pan-y pinch-zoom}.card table,#jump{touch-action:pan-x pan-y pinch-zoom}}
 .sbShort{display:none}
 #mbar{display:none}
-#sheetScrim{display:none;position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out)}
+#sheetScrim{display:none;position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out)}
 body.sheet-open #sheetScrim{opacity:1;pointer-events:auto}
 .mchev{flex:none;transition:transform 200ms var(--ease-out)}
 body.sheet-open .mchev{transform:rotate(180deg)}
@@ -304,7 +304,7 @@ body.viewonly main .card{opacity:.96}
   --bg:#F2F2F7; --card:#FFFFFF; --ink:#1C1C1E; --muted:#6E6E73; --line:rgba(60,60,67,.14);
   --fill:#F2F2F7; --fill2:#E5E5EA; --tint:#E3F0EC; --accent:#0f6b5c; --accent-ink:#0f6b5c; --accent-hover:#0c5a4d;
   --ring:rgba(15,107,92,.28); --warn:#B3261E; --grabber:#C7C7CC;
-  --bar-glass:rgba(246,246,248,.82); --jump-glass:rgba(242,242,247,.86); --sheet-glass:rgba(255,255,255,.92);
+  --bar-glass:#FFFFFF; --jump-glass:#F2F2F7; --sheet-glass:#FFFFFF;
   --pill-bg:#FFFFFF; --seg-on:#FFFFFF; --card-shadow:0 0 0 .5px rgba(60,60,67,.08),0 1px 3px rgba(0,0,0,.04);
   --al-red-bg:#FDECEA; --al-red-bd:#E53935; --al-red-ink:#7F1D17;
   --al-amb-bg:#FFF8E1; --al-amb-bd:#E0A800; --al-amb-ink:#6B4E00;
@@ -316,7 +316,7 @@ html[data-theme="dark"]{
   --bg:#000000; --card:#1C1C1E; --ink:#F5F5F7; --muted:#98989F; --line:rgba(255,255,255,.14);
   --fill:#2C2C2E; --fill2:#3A3A3C; --tint:rgba(56,198,176,.16); --accent:#12806E; --accent-ink:#38C6B0; --accent-hover:#0E6B5C;
   --ring:rgba(56,198,176,.36); --warn:#FF6961; --grabber:#636366;
-  --bar-glass:rgba(28,28,30,.84); --jump-glass:rgba(0,0,0,.84); --sheet-glass:rgba(28,28,30,.92);
+  --bar-glass:#1C1C1E; --jump-glass:#000000; --sheet-glass:#1C1C1E;
   --pill-bg:#1C1C1E; --seg-on:#48484A; --card-shadow:0 0 0 .5px rgba(255,255,255,.1),0 2px 8px rgba(0,0,0,.35);
   --al-red-bg:rgba(255,69,58,.15); --al-red-bd:#FF453A; --al-red-ink:#FFB4AE;
   --al-amb-bg:rgba(255,159,10,.15); --al-amb-bd:#FF9F0A; --al-amb-ink:#FFD484;
@@ -328,8 +328,8 @@ body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sy
 /* tabular numbers on all clinical readings & dates */
 input[type=number],.bpbox,.calc,#bmiBox,#mapOut,.score,.ringW b,#planBox,.reasons,table{font-variant-numeric:tabular-nums}
 .calc{color:var(--accent-ink)}
-/* top bar: translucent frosted Apple bar */
-header.top{background:var(--bar-glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--ink);padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:.5px solid var(--line)}
+/* top bar: solid clean bar */
+header.top{background:var(--bar-glass);color:var(--ink);padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:.5px solid var(--line)}
 header.top .logo{height:38px;background:var(--accent);border-radius:10px;padding:3px 4px}
 header.top h1{font-size:16px;font-weight:600;letter-spacing:-.01em}
 header.top .h1rest{font-weight:400;color:var(--muted)}
@@ -341,7 +341,7 @@ header #tools button.ghost{background:var(--tint)!important;color:var(--accent-i
 #themeBtn{display:grid;place-items:center;flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:var(--tint);color:var(--accent-ink)}
 #signBtn{border-radius:999px!important;background:var(--card)!important;color:var(--accent-ink)!important;box-shadow:0 0 0 .5px var(--line)}
 /* section pills */
-#jump{background:var(--jump-glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:0;justify-content:center;gap:6px;padding:8px 16px 10px}
+#jump{background:var(--jump-glass);border-bottom:0;justify-content:center;gap:6px;padding:8px 16px 10px}
 #jump a{display:inline-flex;align-items:center;min-width:0;height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--pill-bg);color:var(--ink);font-weight:500;font-size:13px;box-shadow:0 0 0 .5px var(--line);white-space:nowrap}
 #jump a.done{background:var(--pill-bg);color:var(--ink);box-shadow:0 0 0 .5px var(--line)}
 #jump a.done::before{content:"✓\00a0";color:var(--accent-ink);font-weight:700}
@@ -440,23 +440,23 @@ details.grp .items .chk:last-child{border-bottom:0}
 .alert.green{background:var(--al-grn-bg);border-left-color:var(--al-grn-bd);color:var(--al-grn-ink)}
 .red{color:var(--warn)}
 /* pop-ups */
-.modal{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal{background:rgba(0,0,0,.45)}
 .modal .box{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.28)}
 /* printable previews always render as true white paper even in Dark Mode */
 .sheet,.letter{background:#fff!important;color:#000!important}
 @media (max-width:860px){
-  header.top{padding:12px 14px;padding-top:calc(20px + env(safe-area-inset-top));flex-wrap:nowrap;position:relative;z-index:3}
-  body.compact header.top{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:10px}
+  header.top{padding:10px 14px;padding-top:calc(12px + env(safe-area-inset-top));flex-wrap:nowrap;position:relative;z-index:3}
+  body.compact header.top{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:10px}
   header.top .logo{height:32px}
   header.top .h1rest{display:none}
   #moreBtn,#themeBtn{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--tint);color:var(--accent-ink);font-size:20px;line-height:1}
   #tools{display:none!important}
-  body.toolsOpen #tools{display:flex!important;position:absolute;top:calc(100% + 4px);right:12px;flex-direction:column;gap:6px;background:var(--sheet-glass);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);padding:8px;border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.22),0 0 0 .5px var(--line);z-index:40;min-width:190px}
+  body.toolsOpen #tools{display:flex!important;position:absolute;top:calc(100% + 4px);right:12px;flex-direction:column;gap:6px;background:var(--sheet-glass);padding:8px;border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.22),0 0 0 .5px var(--line);z-index:40;min-width:190px}
   body.toolsOpen header #tools button.ghost{min-height:44px;justify-content:flex-start;text-align:left;width:100%}
-  #jump{justify-content:flex-start;overflow-x:auto;gap:6px;padding:6px 14px 8px;-webkit-mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+  #jump{justify-content:flex-start;overflow-x:auto;gap:6px;padding:6px 14px 8px}
   #jump a{flex:none;max-width:none;height:36px;padding:0 14px;font-size:13px;border-radius:999px}
-  /* frosted bottom bar with color-coded risk pill & emergency tint */
-  #mbar{background:var(--sheet-glass)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--ink)!important;border-top:.5px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.1)}
+  /* solid bottom bar with color-coded risk pill & emergency tint */
+  #mbar{background:var(--sheet-glass)!important;color:var(--ink)!important;border-top:.5px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.1)}
   #mbar.emerg{background:var(--al-red-bg)!important;color:var(--al-red-ink)!important;border-top:1px solid var(--al-red-bd)}
 }
 @media (max-width:540px){
@@ -492,7 +492,7 @@ td:has(>.dwrap){min-width:150px}
 html[data-theme="dark"] #gate{background:radial-gradient(1100px 620px at 50% -12%,#0d2d27 0%,#000 62%)}
 #gate.out{opacity:0;pointer-events:none}
 #gate .gcard{width:100%;max-width:400px;text-align:center;padding:44px 32px 28px;border-radius:26px;
-  background:var(--sheet-glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);
+  background:var(--sheet-glass);
   border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,20,.05),0 24px 60px rgba(15,107,92,.14)}
 #gate .gicon{width:84px;height:84px;margin:0 auto 20px;border-radius:20px;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 22px rgba(15,107,92,.28)}
 #gate .gicon img{width:66px;height:auto}
@@ -640,7 +640,7 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
 .db-pc-grid b{font-weight:650}
 .db-empty{text-align:center;padding:28px 16px;color:var(--muted);font-size:14px}
 /* Patient Info Slide-Over Drawer (Desktop) / Bottom Sheet (Phone) */
-#dashDrawer{position:fixed;inset:0;z-index:120;display:flex;justify-content:flex-end;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out)}
+#dashDrawer{position:fixed;inset:0;z-index:120;display:flex;justify-content:flex-end;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out)}
 #dashDrawer.open{opacity:1;pointer-events:auto}
 .db-sheet{width:min(580px,94vw);height:100%;background:var(--card);color:var(--ink);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.22);transform:translateX(100%);transition:transform 260ms var(--ease-drawer);overflow:hidden}
 #dashDrawer.open .db-sheet{transform:none}
@@ -727,11 +727,11 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
 @media (max-width:440px){
   #dashBtn .dbFull{display:none}
   #dashBtn .dbShort{display:inline}
-  header.top{gap:7px;padding:12px 12px;padding-top:calc(22px + env(safe-area-inset-top))}
+  header.top{gap:7px;padding:10px 12px;padding-top:calc(12px + env(safe-area-inset-top))}
   header.top h1{font-size:14.5px}
 }
 @media (display-mode:standalone) and (max-width:860px){
-  header.top,body.compact header.top{padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:12px}
+  header.top,body.compact header.top{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:10px}
 }
 </style>
 <style id="pageSize">@page{size:4in 6in;margin:0}</style>
@@ -783,6 +783,7 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
   </div>
   <div id="pvWrap" style="margin-top:12px">
     <div style="font-weight:600;margin:4px 0">Previous prenatal visits <span class="hint" style="font-weight:400">before this visit, including visits outside the RHU — enter MM/DD/YYYY, MM/YYYY, or <b>Unknown</b> if date not recalled</span></div>
+    <div class="ppOnly" style="margin:6px 0 8px;max-width:280px"><label class="f">LMP of this pregnancy <span class="hint">optional — to assign ANC slots</span><div class="dwrap"><input type="text" id="ppLmp" inputmode="numeric" placeholder="MM/DD/YYYY" style="flex:1"><span class="calbtn" title="Pick from calendar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input type="date" id="ppLmpPick" tabindex="-1"></span></div></label></div>
     <table><thead><tr><th style="width:155px">Date</th><th>Place</th><th style="width:95px">AOG</th><th style="width:80px;white-space:nowrap">ANC slot</th><th style="width:44px"></th></tr></thead><tbody id="pvBody"></tbody></table>
     <div class="row" style="margin-top:6px;gap:10px"><button type="button" class="ghost small" id="pvAdd">+ Add previous visit</button><span class="hint" id="pvSum" style="flex:1"></span></div>
   </div>
@@ -804,7 +805,6 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
   <div class="ppSub" id="ppFhsWrap">
     <h3>Prenatal history from Mother &amp; Child Book <span class="hint" style="font-weight:400">optional — for walk-in patients without an RHU prenatal record</span></h3>
     <div class="grid">
-      <label class="f">Total prenatal visits<input type="number" id="ppAncN" min="0" max="20" placeholder="e.g., 8"></label>
       <label class="f">Td2 Plus<select id="ppTd2"><option value="">— Select —</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
       <label class="f">IFA complete<select id="ppIfa"><option value="">— Select —</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
       <label class="f">CaCO₃ complete<select id="ppCa"><option value="">— Select —</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
@@ -1355,6 +1355,18 @@ const PP_HISTORY=[
  ["pphx_med","Chronic medical or psychiatric condition (heart, kidney, thyroid, epilepsy, depression)"]
 ];
 $("ppHxList").innerHTML=PP_HISTORY.map(([id,l])=>`<label class="chk"><input type="checkbox" class="pphx" data-pphx="${id}"><span>${esc(l)}</span></label>`).join("");
+const PP_HX_MED=["hypothyroid","hyperthyroid","heart","ckd","sle","epilepsy","cancer","bleed_dis","mh","mh_med","asthma","liver"];
+function syncPpHx(C){
+  if(!C)return;
+  const set=(id,v)=>{if(!v)return; const el=document.querySelector(`[data-pphx="${id}"]`); if(el)el.checked=true;};
+  set("pphx_cht",C.chronic||C.rf.has("cht_ctrl")||C.rf.has("cht_unc"));
+  set("pphx_ght",C.rf.has("ght"));
+  set("pphx_pe",C.rf.has("pe_nosev")||C.rf.has("pe_sev")||C.rf.has("ws_seizure"));
+  set("pphx_gdm",C.rf.has("gdm_diet")||C.rf.has("gdm_ins")||C.gdmConf||C.ogttPos);
+  set("pphx_pgdm",C.rf.has("pgdm")||C.isOvertDM);
+  set("pphx_med",PP_HX_MED.some(id=>C.rf.has(id)));
+  if($("ppPriorCs")&&$("ppPriorCs").value===""&&C.cs>0)$("ppPriorCs").value=C.cs;
+}
 
 RISK_GROUPS.forEach((g,gi)=>{
   const html=g.items.map(it=>{
@@ -1459,7 +1471,7 @@ $("tdBody").addEventListener("click",e=>{const b=e.target.closest(".tdx"); if(!b
 $("tdAdd").onclick=()=>{tdDoses.push({type:"Td",date:""}); buildTD(); DIRTY=true; render(); saveDraft(); $("tdBody").lastElementChild.querySelector(".tdd").focus();};
 function buildPV(){ // visits saved in the app (locked), then typed-in ones
   const vd=$("vdate").value;
-  $("pvBody").innerHTML=visitLog.filter(v=>v.date&&v.date<vd).map(v=>`<tr data-date="${v.date}"><td>${mdy(isoToDate(v.date))}</td><td>${esc(v.place||"—")} <span class="hint">· recorded in app</span></td><td class="pvAog"></td><td class="pvSlot"></td><td></td></tr>`).join("")+
+  $("pvBody").innerHTML=visitLog.filter(v=>v.date&&v.date<vd&&!/^PP/.test(v.contact)).map(v=>`<tr data-date="${v.date}"><td>${mdy(isoToDate(v.date))}</td><td>${esc(v.place||"—")} <span class="hint">· recorded in app</span></td><td class="pvAog"></td><td class="pvSlot"></td><td></td></tr>`).join("")+
     prevVisits.map((p,i)=>`<tr data-pv="${i}"><td><span class="dwrap"><input type="text" class="pvd" placeholder="MM/DD/YYYY or Unknown" value="${esc(p.date||"")}" aria-label="Date of previous visit (or Unknown)">${CAL}</span><div class="hint pverr"></div></td><td><select class="pvp" aria-label="Place of previous visit">${placeOpts(p.place)}</select></td><td class="pvAog"></td><td class="pvSlot"></td><td><button type="button" class="ghost small pvx" aria-label="Remove this visit">✕</button></td></tr>`).join("");
   if(document.body.classList.contains("viewonly"))applyView();
 }
@@ -1481,7 +1493,8 @@ function paintPV(C){const A=C.anc;
   const T=ancTxt(A), tot=A&&A.L?A.L.length:0, unkN=prevVisits.filter(isPvUnk).length;
   const ex=T&&tot>A.n?` (${tot} dated visits; extra visits not counted)`:"";
   const uTxt=unkN?` (+${unkN} undated)`:"";
-  $("pvSum").textContent=T?`With this visit: T1 ${T.t1} · T2 ${T.t2} · T3 ${T.t3} · ANC # ${T.anc}${ex}${uTxt} · On schedule: ${T.on}`:"ANC slots need the LMP or a dating ultrasound (section 3).";}
+  if($("ppLmp")&&document.activeElement!==$("ppLmp")&&$("ppLmp").value!==$("lmp").value)$("ppLmp").value=$("lmp").value;
+  $("pvSum").textContent=T?`${C.pp?"Prenatal visits":"With this visit"}: T1 ${T.t1} · T2 ${T.t2} · T3 ${T.t3} · ANC # ${T.anc}${ex}${uTxt} · On schedule: ${T.on}`:(C.pp?"Enter the LMP above to assign DOH 1-2-5 ANC slots.":"ANC slots need the LMP or a dating ultrasound (section 3).");}
 // Visit type auto-selects Postpartum once a delivery date is recorded, otherwise Prenatal
 function autoContact(){const c=$("contact"); if(document.body.classList.contains("viewonly")||!(c.value===""||c.dataset.auto==="1"))return;
   const vd=isoToDate($("vdate").value)||new Date(), dl=isoToDate($("dlvDate").value);
@@ -3240,12 +3253,14 @@ document.addEventListener("input",e=>{
   if(e.target.classList.contains("pick")&&e.target.value){const d=isoToDate(e.target.value), t=e.target.closest(".dwrap").querySelector("input[type=text]");
     t.value=`${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}/${d.getFullYear()}`; e.target.value=""; t.dispatchEvent(new Event("input",{bubbles:true}));}
   if(e.target.id==="lmpPick"&&e.target.value){const d=isoToDate(e.target.value);$("lmp").value=`${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}/${d.getFullYear()}`;}
+  if(e.target.id==="ppLmpPick"&&e.target.value){const d=isoToDate(e.target.value),s=`${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}/${d.getFullYear()}`;$("ppLmp").value=s;$("lmp").value=s;}
+  if(e.target.id==="ppLmp")$("lmp").value=e.target.value;
   render();
 });
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.closest&&t.closest("#dashView"))return;
-  if(t.id==="contact"){t.dataset.auto="0"; if(t.value==="postpartum"&&!visitLog.some(v=>/^PP/.test(v.contact)&&v.epds!=="")){const r=document.querySelector('input[name="epdsPrev"]:checked'); if(r)r.checked=false;}}
+  if(t.id==="contact"){t.dataset.auto="0"; if(t.value==="postpartum"){syncPpHx(CUR); if(!visitLog.some(v=>/^PP/.test(v.contact)&&v.epds!=="")){const r=document.querySelector('input[name="epdsPrev"]:checked'); if(r)r.checked=false;}}}
   if(t.id==="refUrg")$("refUrgMan").checked=true;
   if(t.classList.contains("pm")){t.closest("td").querySelector(".pdc").classList.toggle("hidden",!(t.value==="Abortion"||t.value==="Ectopic"));}
   if(t.classList.contains("pc")){t.closest("td").querySelector(".pcs").classList.toggle("hidden",t.value!=="Yes");}
@@ -3330,7 +3345,7 @@ function setView(text,canNewVisit){
   b.innerHTML=`<span style="flex:1"><b>${esc(text)}</b></span>`+(canNewVisit?`<button class="small" id="nvBtn">Record a New Visit</button><button class="ghost small" id="ppBtn">Postpartum / Delivery</button>`:"");
   if(canNewVisit){
     $("nvBtn").onclick=()=>{setView(null);newVisit();DIRTY=false;ehrToast("New visit started");};
-    $("ppBtn").onclick=()=>{setView(null);newVisit();const c=$("contact"); c.value="postpartum"; c.dataset.auto="0"; if(!visitLog.some(v=>/^PP/.test(v.contact)&&v.epds!=="")){const r=document.querySelector('input[name="epdsPrev"]:checked'); if(r)r.checked=false;} render(); $("sDlv").scrollIntoView({block:"start"}); DIRTY=false; ehrToast(`Postpartum #${CUR.pp} mode opened`);};
+    $("ppBtn").onclick=()=>{setView(null);newVisit();syncPpHx(CUR);const c=$("contact"); c.value="postpartum"; c.dataset.auto="0"; if(!visitLog.some(v=>/^PP/.test(v.contact)&&v.epds!=="")){const r=document.querySelector('input[name="epdsPrev"]:checked'); if(r)r.checked=false;} render(); $("sDlv").scrollIntoView({block:"start"}); DIRTY=false; ehrToast(`Postpartum #${CUR.pp} mode opened`);};
   }
   applyView();
 }
@@ -3469,12 +3484,13 @@ document.addEventListener("input",e=>{const t=e.target, i=OBSEQ.indexOf(t.id);
   if(t.id==="pin"){const v=pinFmt(t.value.replace(/\D/g,"").slice(0,12)); if(v!==t.value)t.value=v;}
   if(i>=0&&i<OBSEQ.length-1&&e.inputType==="insertText"&&/^\d$/.test(t.value)) $(OBSEQ[i+1]).focus();
   // dates typed as digits get their slashes: MMDDYYYY -> MM/DD/YYYY; past rows also MMYYYY -> MM/YYYY
-  if((t.id==="lmp"||t.id==="dob"||t.classList.contains("py")||t.classList.contains("pvd"))&&e.inputType==="insertText"&&/^[\d/]+$/.test(t.value)){
+  if((t.id==="lmp"||t.id==="ppLmp"||t.id==="dob"||t.classList.contains("py")||t.classList.contains("pvd"))&&e.inputType==="insertText"&&/^[\d/]+$/.test(t.value)){
     const d=t.value.replace(/\//g,"").slice(0,8); let v;
     if((t.classList.contains("py")||t.classList.contains("pvd"))&&d.length===6&&/^(19|20)/.test(d.slice(2))) v=d.slice(0,2)+"/"+d.slice(2);
     else v=d.length>4?`${d.slice(0,2)}/${d.slice(2,4)}/${d.slice(4)}`:d.length>2?`${d.slice(0,2)}/${d.slice(2)}`:d;
-    if(v!==t.value){t.value=v;render();}
-  }},true);
+    if(v!==t.value){t.value=v;if(t.id==="ppLmp")$("lmp").value=v;render();}
+  }
+  if(t.id==="ppLmp"&&$("lmp").value!==t.value){$("lmp").value=t.value;render();}},true);
 $("lmpQ").onclick=()=>{$("lmp").value="?";$("lmp").dispatchEvent(new Event("input",{bubbles:true}));};
 
 /* ===================== CLOUD: Google Drive records + Bagac Pregnancy Tracker =====================
@@ -3530,8 +3546,7 @@ function trackerRow(C,visits){
   set("1st visit",first.d?mdy(first.d):""); const fw=first.days!=null&&first.days>=0?first.days/7:""; // weeks as a number; the sheet shows it as "11 3/7"
   set("AOG at 1st visit",fw); set("Early ANC (≤12 wk)",fw===""?"":(fw<13?"Yes":"No"));
   // ordinal list (e.g. "2nd, 4th, 6th") stays text cleanly in Google Sheets
-  if(T){set("T1 visits",A.t[0]); set("T2 visits",A.t[1]); set("T3 visits",A.t[2]); set("ANC #",A.n||(C.pp&&$("ppAncN")&&$("ppAncN").value!==""?+$("ppAncN").value:0)); set("Missed contacts",A.missed.length?A.missed.map(ord).join(", "):""); set("On schedule",T.on);}
-  else if(C.pp&&$("ppAncN")&&$("ppAncN").value!==""){set("ANC #",+$("ppAncN").value);}
+  if(T){set("T1 visits",A.t[0]); set("T2 visits",A.t[1]); set("T3 visits",A.t[2]); set("ANC #",A.n); set("Missed contacts",A.missed.length?A.missed.map(ord).join(", "):""); set("On schedule",T.on);}
   else set("Missed contacts","undated");
   set("AOG today",T_AOG); set("Trimester",T_TRI); set("BMI",C.bmi!=null?+C.bmi.toFixed(1):"");
   set("Last visit",mdy(C.vdate));
