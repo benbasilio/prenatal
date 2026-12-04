@@ -102,7 +102,9 @@ textarea.summary{font-family:Consolas,monospace;font-size:12.5px;min-height:130p
 .sheet .sig .ln{display:inline-block;width:1.9in;border-top:1px solid #000;margin-bottom:2px}
 .sheet .u{text-decoration:underline}
 .row:has(>#lmp){align-items:stretch}.row:has(>#lmp)>#lmpQ{min-height:0;height:auto}
-body.pp #s3,body.pp #s4,body.pp #s5,body.pp #s6,body.pp #epdsCard,body.pp label.f:has(#loc),body.pp #pvWrap,body.pp label.f:has(#wt0),body.pp label.f:has(#htCmRow),body.pp label.f:has(#bmiBox),body.pp #bmiOut,body.pp label.f:has(#fht),body.pp #fhWrap,body.pp #fhNoteWrap,body.pp #planPanel,body.pp .panel:has(#aspBox),body.pp #tdWrap,body.pp #dwWrap,body.pp #labsBody tr:has([data-id="lutz"]),body.pp #labsBody tr:has([data-id="cas"]),body.pp #labsBody tr:has([data-id="ict"]),body.pp #labsBody tr:has(#eutzRo){display:none!important}
+.ppOnly{display:none}
+body.pp .ppOnly{display:block}
+body.pp #s3,body.pp #pastWrap,body.pp #s5,body.pp #s6,body.pp label.f:has(#loc),body.pp #pvWrap,body.pp label.f:has(#wt0),body.pp label.f:has(#htCmRow),body.pp label.f:has(#bmiBox),body.pp #bmiOut,body.pp label.f:has(#fht),body.pp #fhWrap,body.pp #fhNoteWrap,body.pp #planPanel,body.pp .panel:has(#aspBox),body.pp #tdWrap,body.pp #dwWrap,body.pp #labsBody tr:has([data-id="lutz"]),body.pp #labsBody tr:has([data-id="cas"]),body.pp #labsBody tr:has([data-id="ict"]),body.pp #labsBody tr:has(#eutzRo){display:none!important}
 .ppSub{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
 .ppSub h3{font-size:13.5px;margin:0 0 8px;color:var(--accent-ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sub{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px}
@@ -799,6 +801,15 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
     <label class="f" id="dlvWtWrap">Birth weight (g)<input type="number" id="dlvWt" min="200" max="6000"></label>
     <label class="f" style="grid-column:1/-1">Delivery / outcome notes <span class="hint">optional — saved to Tracker Notes</span><input type="text" id="dlvNotes" placeholder="e.g., complications, NICU stay, twin weights, discharge note"></label>
   </div>
+  <div class="ppSub" id="ppFhsWrap">
+    <h3>Prenatal history from Mother &amp; Child Book <span class="hint" style="font-weight:400">optional — for walk-in patients without an RHU prenatal record</span></h3>
+    <div class="grid">
+      <label class="f">Total prenatal visits<input type="number" id="ppAncN" min="0" max="20" placeholder="e.g., 8"></label>
+      <label class="f">Td2 Plus<select id="ppTd2"><option value="">— Select —</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
+      <label class="f">IFA complete<select id="ppIfa"><option value="">— Select —</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
+      <label class="f">CaCO₃ complete<select id="ppCa"><option value="">— Select —</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
+    </div>
+  </div>
 </section>
 
 <!-- 2 VITALS -->
@@ -861,6 +872,10 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
       </div>
     </div>
   </div>
+  <div class="ppSub" id="ppHxWrap">
+    <h3>Pregnancy &amp; medical history <span class="hint" style="font-weight:400">tick any that apply — guides Bantay Ina, postpartum OGTT, and contraception safety</span></h3>
+    <div class="items" id="ppHxList"></div>
+  </div>
   <div class="ppSub">
     <h3>Postpartum danger signs <span class="badge" id="ppDsBadge"></span></h3>
     <div style="margin-bottom:6px"><label class="chk" style="font-weight:600"><input type="checkbox" id="ppDsNone"> None</label></div>
@@ -889,6 +904,10 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
 <section class="card" id="s4">
   <h2><span class="n">4</span>Obstetric score (G P T-P-A-L)</h2>
   <div class="obrow"><label class="f">G <span class="hint">gravida</span><input type="number" id="G" min="0" max="20"></label><label class="f">P <span class="hint">parity</span><input type="number" id="Pa" min="0" max="20"></label><label class="f">T <span class="hint">term</span><input type="number" id="T" min="0" max="20"></label><label class="f">P <span class="hint">preterm</span><input type="number" id="Pp" min="0" max="20"></label><label class="f">A <span class="hint">abortion</span><input type="number" id="A" min="0" max="20"></label><label class="f">L <span class="hint">living</span><input type="number" id="L" min="0" max="20"></label></div>
+  <div class="ppOnly" style="margin-top:8px">
+    <div class="hint" style="margin-bottom:6px">Include this delivery in G, P, and T-P-A-L (e.g., first term live birth → G1P1 (1001)).</div>
+    <label class="f" style="max-width:220px">Prior / total CS deliveries <span class="hint">optional</span><input type="number" id="ppPriorCs" min="0" max="10" placeholder="0"></label>
+  </div>
   <div class="calc" id="gpOut"></div>
   <div id="pastWrap" class="hidden" style="margin-top:10px">
     <table>
@@ -1326,6 +1345,16 @@ const PP_DANGER=[
  ["pp_dvt","Unilateral calf swelling or pain (suspected DVT)",false]
 ];
 $("ppDsList").innerHTML=PP_DANGER.map(([id,l])=>`<label class="chk"><input type="checkbox" class="ppds" data-ppds="${id}"><span>${esc(l)}</span></label>`).join("");
+const PP_HISTORY=[
+ ["pphx_cht","Chronic hypertension"],
+ ["pphx_ght","Gestational hypertension (this pregnancy)"],
+ ["pphx_pe","Preeclampsia / eclampsia (this pregnancy)"],
+ ["pphx_gdm","Gestational diabetes / GDM (this pregnancy)"],
+ ["pphx_pgdm","Pregestational / overt diabetes"],
+ ["pphx_pph","Postpartum hemorrhage (PPH) or blood transfusion at delivery"],
+ ["pphx_med","Chronic medical or psychiatric condition (heart, kidney, thyroid, epilepsy, depression)"]
+];
+$("ppHxList").innerHTML=PP_HISTORY.map(([id,l])=>`<label class="chk"><input type="checkbox" class="pphx" data-pphx="${id}"><span>${esc(l)}</span></label>`).join("");
 
 RISK_GROUPS.forEach((g,gi)=>{
   const html=g.items.map(it=>{
@@ -1722,6 +1751,10 @@ function compute(){
     nbNbs:!!($("ppNbNbs")&&$("ppNbNbs").checked),notes:$("dlvNotes")?$("dlvNotes").value.trim():""};
   C.ppDs=new Set([...document.querySelectorAll(".ppds:checked")].map(x=>x.dataset.ppds));
   C.ppDsDone=!!(($("ppDsNone")&&$("ppDsNone").checked)||C.ppDs.size>0);
+  C.ppHx=new Set([...document.querySelectorAll(".pphx:checked")].map(x=>x.dataset.pphx));
+  C.ppDays=C.pp&&C.dlv?dayDiff(C.vdate,C.dlv):null;
+  if(C.pp&&$("ppPriorCs")&&$("ppPriorCs").value!=="") C.cs=+$("ppPriorCs").value||0;
+  if(C.pp&&C.ppHx.has("pphx_cht")) C.chronic=true;
   const ORG=[];
   if(C.plt!=null&&C.plt<100000)ORG.push("platelets below 100,000");
   if((C.ast!=null&&C.ast>=70)||(C.alt!=null&&C.alt>=70))ORG.push("AST/ALT at least 2× upper limit (≥70 U/L)");
@@ -1735,7 +1768,7 @@ function compute(){
   const timing2=C.w==null?"":(C.w<37?", preterm":", term");
   C.hdp=null;C.hdpSevere=false;C.eclampsia=false;C.ppPriorHdp="";let hl=0;
   if(C.pp){
-    const prior=C.rf.has("pe_sev")?"Preeclampsia with severe features":C.rf.has("pe_nosev")?"Preeclampsia without severe features":C.rf.has("ght")?"Gestational hypertension":C.chronic?"Chronic Hypertension":"";
+    const prior=C.rf.has("pe_sev")?"Preeclampsia with severe features":C.rf.has("pe_nosev")?"Preeclampsia without severe features":C.ppHx.has("pphx_pe")?"Preeclampsia":(C.rf.has("ght")||C.ppHx.has("pphx_ght"))?"Gestational hypertension":C.chronic?"Chronic Hypertension":"";
     C.ppPriorHdp=prior;
     const ppBpHi=C.hypNow&&(b2||C.htnConf);
     if(C.rf.has("ws_seizure")||C.ppDs.has("pp_seizure")){C.hdp="Postpartum eclampsia";C.hdpSevere=true;C.eclampsia=true;hl=4;}
@@ -1794,17 +1827,27 @@ function compute(){
   else if(C.gdmConf&&!C.rf.has("gdm_diet")&&!C.rf.has("gdm_ins")) add(`Repeat FBS ${C.fbs2} mg/dL — gestational diabetes`,3);
   if(C.a1c!=null&&C.a1c>=6.5)add(`HbA1c ${C.a1c}% — overt diabetes`,4); // Field Manual Ch. 9: HbA1c 6.5% or more = overt diabetes
   if(C.ogttPos&&!C.rf.has("gdm_diet")&&!C.rf.has("gdm_ins")) add("75 g OGTT positive (IADPSG) — gestational diabetes",3);
-  // Antenatal EPDS triage: Item 10 = 3 -> Level 4 Emergency (MMWGH ER); total >= 10 -> Level 2 (psych meds = Level 3 via mh_med)
+  // EPDS (Field Manual Step 6 / contact 4): booking, 3rd trimester (from 28 wk), and postpartum (>=14 days) unless already done
+  C.epdsT3=!C.pp&&C.w!=null&&C.w>=28;
+  C.epdsPP=!!(C.pp&&C.ppDays!=null&&C.ppDays>=14);
+  C.epdsMand=C.pp?(C.epdsPP&&radioVal("epdsPrev")!=="1"):(C.contact===1||(C.epdsT3&&radioVal("epdsPrev")!=="1"));
+  C.epdsShow=C.epdsMand||radioVal("epdsPrev")==="0";
   const epdsVals=EPDS.map((_,i)=>radioVal("e"+i)), epdsAns=epdsVals.every(v=>v!=null), epdsTot=epdsVals.reduce((t,v)=>t+Number(v||0),0), epds10=epdsVals[9]!=null?Number(epdsVals[9]):null;
-  C.epdsEmerg=!C.pp&&epds10===3;
-  if(C.epdsEmerg) add("EPDS item 10 = 3 (frequent thoughts of self-harm) — refer to MMWGH ER today",4,true);
-  else if(!C.pp&&epdsAns&&epdsTot>=10&&!C.rf.has("mh")&&!C.rf.has("mh_med")) add(`Positive EPDS screen (${epdsTot}/30)`,2);
+  C.epdsDone=epdsAns; C.epdsTotal=epdsTot; C.epdsI10=epds10;
+  C.epdsPos=C.epdsShow&&((C.epdsDone&&C.epdsTotal>=10)||(C.epdsI10!=null&&C.epdsI10>=1));
+  C.epdsEmerg=C.epdsShow&&epds10===3;
+  if(!C.pp&&C.epdsEmerg) add("EPDS item 10 = 3 (frequent thoughts of self-harm) — refer to MMWGH ER today",4,true);
+  else if(!C.pp&&C.epdsShow&&epdsAns&&epdsTot>=10&&!C.rf.has("mh")&&!C.rf.has("mh_med")) add(`Positive EPDS screen (${epdsTot}/30)`,2);
   C.rf.forEach(id=>{if((id==="malnut"&&C.auto.malnut)||(["cht_ctrl","cht_unc","ght","pe_nosev","pe_sev"].includes(id)&&C.auto[id]))return; const r=RISK_INDEX[id]; const l=typeof r.lvl==="function"?r.lvl(C):r.lvl; const em=typeof r.emerg==="function"?r.emerg(C):!!r.emerg; if(l>0)add(r.label.replace(" (EMERGENCY)","")+(id==="sizedate"&&C.auto.sizedate&&C.sdWhy?` (${C.sdWhy})`:""),l,em);});
   C.ppAlerts=[]; C.ppComps=[]; C.ppEmerg=false; C.ppUrgent=false;
   if(C.pp){
     const ppR=[], addPP=(t,l,e,msg)=>{ppR.push({t,l,e:!!e}); if(e)C.ppEmerg=true; else C.ppUrgent=true; if(msg)C.ppAlerts.push({sev:e?"red":"amber",msg});};
     if(C.hdp) ppR.push({t:C.hdp,l:C.hdpSevere?4:3,e:C.hdpSevere});
     if(C.hellp) ppR.push({t:C.hellp,l:4,e:true});
+    if(C.epdsEmerg) addPP("EPDS item 10 = 3 (frequent thoughts of self-harm) — refer to MMWGH ER today",4,true);
+    else if(C.epdsShow&&epdsAns&&epdsTot>=10) ppR.push({t:`Positive postpartum EPDS screen (${epdsTot}/30)`,l:2,e:false});
+    if(C.ppHx.has("pphx_pph")) C.ppAlerts.push({sev:"amber",msg:"<b>History of PPH / blood transfusion at delivery:</b> monitor uterine tone and screen for postpartum anemia (CBC added if not done postpartum)."});
+    if(C.ppHx.has("pphx_med")) C.ppAlerts.push({sev:"blue",msg:"<b>Chronic medical / psychiatric history noted:</b> verify US MEC contraception safety and coordinate specialist follow-up."});
     const pph=C.ppDs.has("pp_bleed")||C.ppExam.lochia==="Heavy / clots"||C.ppExam.fundus==="Boggy / subinvoluted";
     if(pph){C.ppComps.push("Postpartum hemorrhage / subinvolution"); addPP("Postpartum hemorrhage / uterine subinvolution",4,true,"<b>Postpartum bleeding / boggy uterus:</b> check uterine tone, start IV line, CBC added to request, and transfer urgently to BGHMC ER.");}
     const sepsis=C.ppDs.has("pp_fever")||C.ppExam.lochia==="Foul-smelling"||C.ppExam.fundus==="Tender"||(C.tempC!=null&&C.tempC>=38);
@@ -1857,6 +1900,7 @@ function compute(){
       ["Birth attendant",!!$("dlvAtt").value],
       ...(!isAb?[["Mode of delivery",!!$("dlvMode").value]]:[]),
       ["Outcome",!!res],
+      ["G and T-P-A-L",C.tpalDone],
       ["Uterine involution / fundus",!!C.ppExam.fundus],
       ["Lochia / vaginal bleeding",!!C.ppExam.lochia],
       ["Perineal / CS wound",!!C.ppExam.wound],
@@ -1867,13 +1911,6 @@ function compute(){
       ...(isLive?[["Newborn status",!!C.ppExam.nb]]:[]),
       ["Postpartum danger signs (tick or None)",C.ppDsDone]);
   }
-  // EPDS (Field Manual Step 6 / contact 4): at booking, and again in the third trimester (from 28 wk) unless already done this trimester
-  C.epdsT3=!C.pp&&C.w!=null&&C.w>=28;
-  C.epdsMand=!C.pp&&(C.contact===1||(C.epdsT3&&radioVal("epdsPrev")!=="1")); C.epdsShow=!C.pp&&(C.epdsMand||radioVal("epdsPrev")==="0");
-  C.epdsDone=EPDS.every((_,i)=>radioVal("e"+i)!=null);
-  C.epdsTotal=EPDS.reduce((t,_,i)=>t+Number(radioVal("e"+i)||0),0);
-  C.epdsI10=radioVal("e9")!=null?Number(radioVal("e9")):null;
-  C.epdsPos=!C.pp&&C.epdsShow&&((C.epdsDone&&C.epdsTotal>=10)||(C.epdsI10!=null&&C.epdsI10>=1));
   if(C.epdsMand) req.push(["EPDS (required at this visit)",C.epdsDone]);
   C.aasPrev=radioVal("aasPrev");
   if(C.epdsPos) req.push(["Abuse screen (EPDS positive)",AAS.every((_,i)=>radioVal("a"+i)!=null)]);
@@ -1917,7 +1954,7 @@ function compute(){
   let hdpTxt=C.hdp||(C.elevUnconf?"Elevated BP, for confirmation":"");
   if(!hdpTxt){ if(C.rf.has("pe_sev"))hdpTxt="Preeclampsia with severe features"; else if(C.rf.has("pe_nosev"))hdpTxt="Preeclampsia without severe features"; else if(C.rf.has("ght"))hdpTxt="Gestational hypertension"; else if(C.chronic)hdpTxt="Chronic Hypertension"; }
   C.hdpTxt=hdpTxt;
-  C.dmDx=(C.overtDM||(C.a1c!=null&&C.a1c>=6.5))?"Overt DM":C.rf.has("pgdm")?"Pregestational DM":(C.gdmConf||C.ogttPos||C.rf.has("gdm_diet")||C.rf.has("gdm_ins"))?"GDM":C.gdmRO?"r/o GDM":"";
+  C.dmDx=(C.overtDM||(C.a1c!=null&&C.a1c>=6.5))?"Overt DM":(C.rf.has("pgdm")||(C.pp&&C.ppHx.has("pphx_pgdm")))?"Pregestational DM":(C.gdmConf||C.ogttPos||C.rf.has("gdm_diet")||C.rf.has("gdm_ins")||(C.pp&&C.ppHx.has("pphx_gdm")))?"GDM":C.gdmRO?"r/o GDM":"";
   const dxExtra=[];
   if(C.rf.has("mc_twins")) dxExtra.push("Monochorionic twins");
   else if(C.rf.has("dc_twins")) dxExtra.push("Dichorionic twins");
@@ -2090,7 +2127,7 @@ function compute(){
       if(!C.lab.upro&&!C.prot) due.push({id:"hl_upro",t:"Urine protein (dipstick)"});
       if(!C.lab.upcr&&!C.prot) due.push({id:"hl_upcr",t:"Urine protein/creatinine ratio (UPCR)"});
     }
-    const needPpCbc=C.ppDs.has("pp_bleed")||C.ppExam.lochia==="Heavy / clots"||C.ppExam.fundus==="Boggy / subinvoluted"||C.ppExam.pallor==="Conjunctival / palmar pallor"||C.ppDs.has("pp_fever")||C.ppExam.lochia==="Foul-smelling"||(C.tempC!=null&&C.tempC>=38);
+    const needPpCbc=C.ppDs.has("pp_bleed")||C.ppExam.lochia==="Heavy / clots"||C.ppExam.fundus==="Boggy / subinvoluted"||C.ppExam.pallor==="Conjunctival / palmar pallor"||C.ppDs.has("pp_fever")||C.ppExam.lochia==="Foul-smelling"||(C.tempC!=null&&C.tempC>=38)||C.ppHx.has("pphx_pph");
     if(needPpCbc&&!due.some(d=>d.id==="hl_cbc"||d.id==="pp_cbc")) due.push({id:"pp_cbc",t:"CBC with platelet count"});
     const needPpUa=C.ppExam.urine==="Dysuria / retention"||C.ppDs.has("pp_fever")||C.ppExam.lochia==="Foul-smelling"||(C.tempC!=null&&C.tempC>=38);
     if(needPpUa&&!due.some(d=>d.id==="pp_ua")) due.push({id:"pp_ua",t:"Urinalysis"});
@@ -2106,12 +2143,12 @@ function compute(){
     } else if(!due.some(d=>d.id==="pgdm_a1c")) due.push({id:"dm_a1c",t:"HbA1c"});
   }
   if(!C.pp&&C.rf.has("ws_cardiac")) due.push({id:"ecg",t:"12-lead ECG (cardiac symptoms — refer to BGHMC)"});
-  { const priorGDM=C.rf.has("gdm_diet")||C.rf.has("gdm_ins")||C.gdmConf||C.ogttPos;
+  { const priorGDM=C.rf.has("gdm_diet")||C.rf.has("gdm_ins")||C.gdmConf||C.ogttPos||(C.pp&&C.ppHx.has("pphx_gdm"));
     const ppDays=C.pp&&C.dlv?dayDiff(C.vdate,C.dlv):null;
     const ogttDate=C.lab.ogtt?isoToDate(document.querySelector('[data-d="ogtt"]').value):null;
     const ppOgttDone=!!(C.lab.ogtt&&(!C.dlv||(ogttDate&&ogttDate>=C.dlv)));
     const inPpOgttWin=ppDays!=null?(ppDays>=28&&ppDays<=84):C.pp>=4;
-    if(C.pp&&priorGDM&&!C.isOvertDM&&!C.rf.has("pgdm")&&!ppOgttDone&&inPpOgttWin)
+    if(C.pp&&priorGDM&&!C.isOvertDM&&!C.rf.has("pgdm")&&!C.ppHx.has("pphx_pgdm")&&!ppOgttDone&&inPpOgttWin)
       due.push({id:"pp_ogtt",t:"75 g OGTT (postpartum 4–12 weeks, prior GDM)"}); }
   customLabs.forEach((t,i)=>due.push({id:"cl"+i,t,custom:i}));
   C.due=due;
@@ -2311,7 +2348,8 @@ function render(){
    +C.notes.map(n=>`<li class="hint"><i>Note at end of list: “${esc(n)}”</i></li>`).join("")
    +(!C.pp&&!C.ready?`<li class="hint" style="margin-top:6px">Aspirin is added once the risk stratification is complete.</li>`:"");
   // EPDS
-  $("epdsReq").classList.toggle("hidden",!C.epdsMand); $("epdsAsk").classList.toggle("hidden",C.contact===1); $("epdsAskTxt").textContent=C.epdsT3?"EPDS done this trimester (from 28 weeks)?":"EPDS done before in this pregnancy?";
+  $("epdsReq").innerHTML=C.pp?"<b>Required at this visit</b> (≥14 days postpartum, unless already done postpartum). Risk stratification waits until all 10 items are answered.":"<b>Required at this visit</b> (1st contact, or first visit from 28 weeks). Risk stratification waits until all 10 items are answered.";
+  $("epdsReq").classList.toggle("hidden",!C.epdsMand); $("epdsAsk").classList.toggle("hidden",!C.pp&&C.contact===1); $("epdsAskTxt").textContent=C.pp?"EPDS done postpartum?":C.epdsT3?"EPDS done this trimester (from 28 weeks)?":"EPDS done before in this pregnancy?";
   $("epdsOn").classList.toggle("hidden",!C.epdsShow); $("epdsOff").classList.toggle("hidden",!( !C.epdsMand&&radioVal("epdsPrev")==="1"));
   renderEPDS();
   // side panels
@@ -2426,9 +2464,11 @@ function summaryText(C){
     const vLine=[C.sbp!=null?`BP ${C.sbp}/${C.dbp}${C.sbp2!=null?` → ${C.sbp2}/${C.dbp2}`:""} mmHg`:"",C.hr!=null?`HR ${C.hr}/min`:"",C.rr!=null?`RR ${C.rr}/min`:"",C.tempRaw!=null?`Temp ${C.tempRaw} ${$("tU").value}`:"",C.spo2!=null?`SpO₂ ${C.spo2}%`:"",C.wtDisp?`Wt ${C.wtDisp}`:""].filter(Boolean).join(" · ");
     const ex=[["Fundus",C.ppExam.fundus],["Lochia",C.ppExam.lochia],["Wound",C.ppExam.wound],["Breasts",C.ppExam.breast],["Pallor",C.ppExam.pallor],["Urination/bowel",C.ppExam.urine]].filter(([,v])=>v).map(([k,v])=>`  ${k}: ${v}`).join("\n");
     const nbParts=[]; if(C.ppExam.nb)nbParts.push(C.ppExam.nb); if(C.ppExam.nbVac)nbParts.push("BCG & Hep B birth dose given"); if(C.ppExam.nbNbs)nbParts.push("Newborn screening done");
+    const hx=[...C.ppHx].map(id=>(PP_HISTORY.find(x=>x[0]===id)||[,""])[1]).filter(Boolean);
+    const aasPP=!C.epdsPos?(C.epdsDone||radioVal("epdsPrev")==="1"?"not indicated (EPDS negative)":"not indicated"):(AAS.every((_,i)=>radioVal("a"+i)!=null)?"done":"not done");
     return `Date: ${mdy(C.vdate)}   Visit: Postpartum ${C.pp}${pd!=null&&pd>=0?` (Day ${pd} after delivery)`:""}
 Delivery: ${dlvLine||"—"}${C.ppExam.notes?"\nDelivery notes: "+C.ppExam.notes:""}
-${vLine?"Vitals: "+vLine+"\n":""}OB score: ${C.GP||""}
+${vLine?"Vitals: "+vLine+"\n":""}OB score: ${C.GP||""}${hx.length?"\nPregnancy / medical history: "+hx.join("; "):""}
 
 Diagnosis: ${C.dx}
 
@@ -2438,7 +2478,10 @@ Family planning: ${C.ppExam.fp||"—"}${isLive?"\nNewborn: "+(nbParts.length?nbP
 
 Current Medications:${meds.length?"\n"+meds.map(m=>"  "+m).join("\n"):" none"}
 
-Labs done:${C.labLines.length?"\n"+C.labLines.map(l=>"  "+l).join("\n"):(C.labsDone==="0"?" None":"")}`;
+Labs done:${C.labLines.length?"\n"+C.labLines.map(l=>"  "+l).join("\n"):(C.labsDone==="0"?" None":"")}
+
+EPDS: ${C.epdsDone||radioVal("epdsPrev")==="1"?"done":"not done"}
+Abuse Screen: ${aasPP}`;
   }
   const lmp=C.lmp.date?mdy(C.lmp.date):(C.lmp.unknown?"Not recalled":"");
   const pdt=p=>p.pd&&p.pd.d?(p.pd.approx?`${MON[p.pd.d.getMonth()]} ${p.pd.d.getFullYear()}`:`${MON[p.pd.d.getMonth()]} ${p.pd.d.getDate()}, ${p.pd.d.getFullYear()}`):(p.raw||"date ?");
@@ -2606,6 +2649,8 @@ function refBlocks(){
     if($("dlvWt").value) B.push(kv("Birth weight",$("dlvWt").value+" g"));
     if(C.ppExam.notes) B.push(kv("Delivery notes",C.ppExam.notes));
     B.push(kv("OB score",C.GP||""));
+    const hx=[...C.ppHx].map(id=>(PP_HISTORY.find(x=>x[0]===id)||[,""])[1]).filter(Boolean);
+    if(hx.length) B.push(kv("Pregnancy / medical history",hx.join("; ")));
     B.push({t:"grid",items:[["Fundus",C.ppExam.fundus],["Lochia",C.ppExam.lochia],["Perineal/CS wound",C.ppExam.wound],["Breasts",C.ppExam.breast],["Pallor",C.ppExam.pallor],["Urination/bowel",C.ppExam.urine],["Family planning",C.ppExam.fp],["Newborn",C.ppExam.nb]]});
     B.push(kv("Postpartum danger signs",ds.length?ds.join("; "):C.ppDsDone?"None":"Not answered"));
   } else {
@@ -2707,10 +2752,10 @@ function refBlocks(){
     B.push({t:"h",text:"Medicines and actions given at the RHU"});
     if(g.length)B.push({t:"table",head:["Time","Medicine / action","Dose","Route","BP / notes"],rows:g.map(x=>[hm12(x.time),x.d,x.dose||"—",x.route||"—",x.note||""])}); else B.push({t:"p",text:"None."});
   }
-  if(!C.pp){
+  if(!C.pp||C.epdsMand||epdsInfo()||radioVal("epdsPrev")==="1"){
     const e=epdsInfo();
     B.push({t:"h",text:"Mental health and safety screening"});
-    B.push(kv("EPDS (Tagalog)",!e&&radioVal("epdsPrev")==="1"?(C.epdsT3?"Done earlier this trimester":"Done before in this pregnancy"):e?`Total ${e.total}/30${e.complete?"":" (incomplete)"}; item 10 (self-harm) score ${e.item10??"—"}`:"Not done at this visit"));
+    B.push(kv("EPDS (Tagalog)",!e&&radioVal("epdsPrev")==="1"?(C.pp?"Done earlier postpartum":C.epdsT3?"Done earlier this trimester":"Done before in this pregnancy"):e?`Total ${e.total}/30${e.complete?"":" (incomplete)"}; item 10 (self-harm) score ${e.item10??"—"}`:"Not done at this visit"));
     B.push(kv("Abuse Assessment Screen",e&&e.aas?e.aas:!C.epdsPos?"Not indicated (EPDS negative)":"Not done"));
   }
   return B;
@@ -3101,7 +3146,7 @@ const REQ_SEC=l=>/^Age|^Date of birth|^Visit type|^ANC Contact/.test(l)?"s1":/^D
 const FOLDABLE=["s1","sDlv","s2","sPP","s3","s4","s5","s6","s7"]; // emergency, referral and screening never fold
 const SECS=[...document.querySelectorAll("main>section.card")];
 const SEC_NAME={s1:"Patient",sDlv:"Delivery",s2:"Vitals",sPP:"Postpartum",s3:"Dating",s4:"OB",s5:"Risk",s6:"BAPP",s7:"Labs",s8:"Request",s9:"Rx",emCard:"Emergency",refCard:"Referral",epdsCard:"EPDS",s11:"Summary"};
-const PP_HIDE_SECS=new Set(["s3","s4","s5","s6","epdsCard"]);
+const PP_HIDE_SECS=new Set(["s3","s5","s6"]);
 SECS.forEach(sec=>{
   const n=sec.dataset.n||sec.querySelector("h2 .n").textContent;
   const a=document.createElement("a"); a.href="#"+sec.id; a.textContent=SEC_NAME[sec.id]||n; a.dataset.sec=sec.id;
@@ -3200,7 +3245,7 @@ document.addEventListener("input",e=>{
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.closest&&t.closest("#dashView"))return;
-  if(t.id==="contact")t.dataset.auto="0";
+  if(t.id==="contact"){t.dataset.auto="0"; if(t.value==="postpartum"&&!visitLog.some(v=>/^PP/.test(v.contact)&&v.epds!=="")){const r=document.querySelector('input[name="epdsPrev"]:checked'); if(r)r.checked=false;}}
   if(t.id==="refUrg")$("refUrgMan").checked=true;
   if(t.classList.contains("pm")){t.closest("td").querySelector(".pdc").classList.toggle("hidden",!(t.value==="Abortion"||t.value==="Ectopic"));}
   if(t.classList.contains("pc")){t.closest("td").querySelector(".pcs").classList.toggle("hidden",t.value!=="Yes");}
@@ -3285,7 +3330,7 @@ function setView(text,canNewVisit){
   b.innerHTML=`<span style="flex:1"><b>${esc(text)}</b></span>`+(canNewVisit?`<button class="small" id="nvBtn">Record a New Visit</button><button class="ghost small" id="ppBtn">Postpartum / Delivery</button>`:"");
   if(canNewVisit){
     $("nvBtn").onclick=()=>{setView(null);newVisit();DIRTY=false;ehrToast("New visit started");};
-    $("ppBtn").onclick=()=>{setView(null);newVisit();const c=$("contact"); c.value="postpartum"; c.dataset.auto="0"; render(); $("sDlv").scrollIntoView({block:"start"}); DIRTY=false; ehrToast(`Postpartum #${CUR.pp} mode opened`);};
+    $("ppBtn").onclick=()=>{setView(null);newVisit();const c=$("contact"); c.value="postpartum"; c.dataset.auto="0"; if(!visitLog.some(v=>/^PP/.test(v.contact)&&v.epds!=="")){const r=document.querySelector('input[name="epdsPrev"]:checked'); if(r)r.checked=false;} render(); $("sDlv").scrollIntoView({block:"start"}); DIRTY=false; ehrToast(`Postpartum #${CUR.pp} mode opened`);};
   }
   applyView();
 }
@@ -3485,7 +3530,8 @@ function trackerRow(C,visits){
   set("1st visit",first.d?mdy(first.d):""); const fw=first.days!=null&&first.days>=0?first.days/7:""; // weeks as a number; the sheet shows it as "11 3/7"
   set("AOG at 1st visit",fw); set("Early ANC (≤12 wk)",fw===""?"":(fw<13?"Yes":"No"));
   // ordinal list (e.g. "2nd, 4th, 6th") stays text cleanly in Google Sheets
-  if(T){set("T1 visits",A.t[0]); set("T2 visits",A.t[1]); set("T3 visits",A.t[2]); set("ANC #",A.n); set("Missed contacts",A.missed.length?A.missed.map(ord).join(", "):""); set("On schedule",T.on);}
+  if(T){set("T1 visits",A.t[0]); set("T2 visits",A.t[1]); set("T3 visits",A.t[2]); set("ANC #",A.n||(C.pp&&$("ppAncN")&&$("ppAncN").value!==""?+$("ppAncN").value:0)); set("Missed contacts",A.missed.length?A.missed.map(ord).join(", "):""); set("On schedule",T.on);}
+  else if(C.pp&&$("ppAncN")&&$("ppAncN").value!==""){set("ANC #",+$("ppAncN").value);}
   else set("Missed contacts","undated");
   set("AOG today",T_AOG); set("Trimester",T_TRI); set("BMI",C.bmi!=null?+C.bmi.toFixed(1):"");
   set("Last visit",mdy(C.vdate));
@@ -3504,10 +3550,10 @@ function trackerRow(C,visits){
   set("Flags",fl.join("; "));
   set("Planned place of delivery",C.ready?String(LEVEL_PLACE[C.level]).replace(/<[^>]+>/g,"").split(".")[0]:"");
   set("Referral",refNeeded(C)?`${refUrgency(C)} ${mdy(C.vdate)}`:"");
-  set("Td doses (this pregnancy)",C.tdThis); set("Td2 Plus",C.td2plus?"Yes":""); set("Tdap",C.tdapThis?C.tdapThis.date:"");
+  set("Td doses (this pregnancy)",C.tdThis); set("Td2 Plus",C.td2plus?"Yes":(C.pp&&$("ppTd2")&&$("ppTd2").value?$("ppTd2").value:"")); set("Tdap",C.tdapThis?C.tdapThis.date:"");
   set("Dewormed",radioVal("dwDone")==="1"?($("dwDate").value?mdy(isoToDate($("dwDate").value)):"Yes"):"");
   const allV=[...(visits||[])], reach=k=>C.edd&&allV.some(v=>v[k]&&isoToDate(v[k])>=C.edd)?"Yes":"";
-  set("IFA complete",reach("ifaTo")); set("CaCO₃ complete",reach("caTo"));
+  set("IFA complete",reach("ifaTo")||(C.pp&&$("ppIfa")&&$("ppIfa").value?$("ppIfa").value:"")); set("CaCO₃ complete",reach("caTo")||(C.pp&&$("ppCa")&&$("ppCa").value?$("ppCa").value:""));
   const pp=n=>{const v=allV.find(x=>x.contact==="PP"+n);return v?mdy(isoToDate(v.date)):""}; [1,2,3,4].forEach(n=>set("PP"+n,pp(n)));
   set("≥2 PP checks",allV.filter(v=>/^PP/.test(v.contact)).length>=2?"Yes":"");
   set("Physician (last visit)",C.doc?C.doc.name:""); set("Updated",new Date().toLocaleString("en-US"));
