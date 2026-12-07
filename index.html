@@ -3309,17 +3309,36 @@ $("clearBtn").onclick=keep=>{ if(keep!==true)dropDraft();
 };
 /* ===================== VIEW / UNFINISHED / NEW PATIENT ===================== */
 // Read-only view: every field in the form is disabled; printing and copying stay available.
-let VIEW=null, DIRTY=false;
+let VIEW=null, VIEW_NEW=false, ADMIN_EDIT=false, DIRTY=false;
+const ADMIN_EMAIL="bagacrhu.cloud@gmail.com";
+const isAdmin=()=>String(CLOUD.email||"").trim().toLowerCase()===ADMIN_EMAIL;
 const KEEP_BTNS=new Set(["printLab","printRx","printRef","printEpds","copyBtn"]);
+function setAdminEdit(on){
+  ADMIN_EDIT=!!on;
+  const eb=$("endBtn");
+  if(eb)eb.innerHTML=ADMIN_EDIT?'<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Save Changes':'<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>End Visit';
+  let ab=$("editBar");
+  if(!ADMIN_EDIT){if(ab)ab.remove(); return;}
+  if(!ab){ab=document.createElement("div");ab.id="editBar";ab.className="alert amber";ab.style.cssText="margin:8px auto;max-width:1280px;display:flex;gap:10px;align-items:center;flex-wrap:wrap";$("topbar").after(ab);}
+  ab.innerHTML=`<span style="flex:1"><b>Admin edit mode (${ADMIN_EMAIL})</b> — edits will update this submitted record and the Tracker in place (no separate version).</span><button class="ghost small" id="editCancel">Cancel edit</button>`;
+  $("editCancel").onclick=()=>{setAdminEdit(false); setView(`Viewing record of ${$("name").value.trim()||"patient"}${$("recId").value?" ("+$("recId").value+")":""} — read only`,true);};
+}
 function applyView(){if(!VIEW)return; document.querySelectorAll("main input, main select, main textarea, main button").forEach(e=>{if(!KEEP_BTNS.has(e.id))e.disabled=true;});}
 function setView(text,canNewVisit){
-  VIEW=text; document.body.classList.toggle("viewonly",!!text); let b=$("viewBar");
+  VIEW=text; VIEW_NEW=!!canNewVisit; document.body.classList.toggle("viewonly",!!text); let b=$("viewBar");
   if(!text){if(b)b.remove(); document.querySelectorAll("main input, main select, main textarea, main button").forEach(e=>e.disabled=false); render(); return;}
+  setAdminEdit(false);
   if(!b){b=document.createElement("div");b.id="viewBar";b.className="alert blue";$("topbar").after(b);}
-  b.innerHTML=`<span style="flex:1"><b>${esc(text)}</b></span>`+(canNewVisit?`<button class="small" id="nvBtn">Record a New Visit</button><button class="ghost small" id="ppBtn">Postpartum / Delivery</button>`:"");
+  const canEdit=isAdmin()&&!!($("recId").value||$("driveId").value||$("name").value.trim());
+  b.innerHTML=`<span style="flex:1"><b>${esc(text)}</b></span>`
+    +(canEdit?`<button class="ghost small" id="editRecBtn">Edit Record</button>`:"")
+    +(canNewVisit?`<button class="small" id="nvBtn">Record a New Visit</button><button class="ghost small" id="ppBtn">Postpartum / Delivery</button>`:"");
+  if(canEdit){
+    $("editRecBtn").onclick=()=>{setView(null); setAdminEdit(true); DIRTY=false; ehrToast("Admin edit mode: changes will update this record and Tracker in place.");};
+  }
   if(canNewVisit){
-    $("nvBtn").onclick=()=>{setView(null);newVisit();DIRTY=false;ehrToast("New visit started");};
-    $("ppBtn").onclick=()=>{setView(null);newVisit();syncPpHx(CUR);const c=$("contact"); c.value="postpartum"; c.dataset.auto="0"; if(!visitLog.some(v=>/^PP/.test(v.contact)&&v.epds!=="")){const r=document.querySelector('input[name="epdsPrev"]:checked'); if(r)r.checked=false;} render(); $("sDlv").scrollIntoView({block:"start"}); DIRTY=false; ehrToast(`Postpartum #${CUR.pp} mode opened`);};
+    $("nvBtn").onclick=()=>{setView(null);setAdminEdit(false);newVisit();DIRTY=false;ehrToast("New visit started");};
+    $("ppBtn").onclick=()=>{setView(null);setAdminEdit(false);newVisit();syncPpHx(CUR);const c=$("contact"); c.value="postpartum"; c.dataset.auto="0"; if(!visitLog.some(v=>/^PP/.test(v.contact)&&v.epds!=="")){const r=document.querySelector('input[name="epdsPrev"]:checked'); if(r)r.checked=false;} render(); $("sDlv").scrollIntoView({block:"start"}); DIRTY=false; ehrToast(`Postpartum #${CUR.pp} mode opened`);};
   }
   applyView();
 }
@@ -3333,7 +3352,7 @@ $("saveBtn").onclick=()=>{
   if(!$("name").value.trim()){ehrToast("Enter the patient's name first.",true);return;}
   const d=snapshot(), k=unfKey(d); unfSet([...unfList().filter(x=>unfKey(x)!==k),d]); DIRTY=false; dropDraft();
   ehrToast("Saved on this device. Not yet in the Drive or Tracker — press End Visit when done.");};
-$("newBtn").onclick=()=>{if(!confirmLeave())return; if(typeof dashClose==="function")dashClose(); setView(null); $("clearBtn").onclick(); DIRTY=false; ehrToast("Blank form for a new patient");};
+$("newBtn").onclick=()=>{if(!confirmLeave())return; if(typeof dashClose==="function")dashClose(); setAdminEdit(false); setView(null); $("clearBtn").onclick(); DIRTY=false; ehrToast("Blank form for a new patient");};
 $("unfBtn").onclick=()=>{const l=unfList();
   MODE="drive"; $("modal").classList.add("drive"); $("mTitle").textContent="Unfinished visits (this device)";
   $("mSheet").innerHTML=l.length?l.map((d,i)=>`<div class="row" style="margin:4px 0;gap:6px;flex-wrap:nowrap"><button class="ghost" data-unf="${i}" style="flex:1;text-align:left"><b>${esc(d.name||"Unnamed")}</b>${d.recId?" · "+esc(d.recId):""}<br><span class="hint">Saved ${esc(new Date(d.saved).toLocaleString())}</span></button><button class="ghost small" data-unfx="${i}" style="color:var(--l4)">Cancel</button></div>`).join(""):`<p class="hint">No unfinished visits on this device.</p>`;
@@ -3381,7 +3400,7 @@ async function saveFile(){
   if(downloadsNS){try{await downloadsNS.save({filename:fn,data:blob});ehrToast(`Saved ${fn}`);return}catch(e){if(e&&e.code==="declined")return}}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();ehrToast(`Saved ${fn}`);
 }
-function visitEnded(){unfDrop(); dropDraft(); DIRTY=false; CLOUD.list&&(CLOUD.cache=null); setView(`Visit ended ${mdy(CUR.vdate)} — read only. Use New Patient or Search Patient for the next one.`,false);}
+function visitEnded(){const wasEdit=ADMIN_EDIT; setAdminEdit(false); unfDrop(); dropDraft(); DIRTY=false; CLOUD.list&&(CLOUD.cache=null); setView(wasEdit?`Record updated ${mdy(CUR.vdate)} (admin edit) — read only.`:`Visit ended ${mdy(CUR.vdate)} — read only. Use New Patient or Search Patient for the next one.`,wasEdit);}
 $("endBtn").onclick=()=>{
   if(!$("name").value.trim()){ehrToast("Enter the patient's name first.",true);return;}
   if(!CLOUD.on){saveFile(); visitEnded(); if(location.protocol==="file:")ehrToast("Saved on this computer. This copy can't upload; open the installed app to sync."); return;}
@@ -3885,8 +3904,8 @@ const CLOUD={on:location.origin==="https://benbasilio.github.io",CID:"7139168701
     const C=CUR, v=visitSummary(C); visitLog=visitLog.filter(x=>x.date!==v.date); visitLog.push(v); visitLog.sort((a,b)=>a.date<b.date?-1:1);
     const job={name:C.name,age:C.age,eddFull:C.edd?mdy(C.edd):"",brgy:C.brgy,year:String(C.vdate.getFullYear()),edd:C.edd?`${String(C.edd.getMonth()+1).padStart(2,"0")}-${C.edd.getFullYear()}`:"",date:v.date,
       recId:$("recId").value,driveId:$("driveId").value,saved:Date.now(),file:snapshot(),trow:trackerRow(C,visitLog),mcells:manualCells(C),vrow:visitRow(v,""),prows:pastRows(C)};
-    // a queued job for the same patient is replaced by this newer save
-    const q=this.queue().filter(x=>!(x.name===job.name&&x.edd===job.edd)); q.push(job); this.setQueue(q);
+    // a queued job for the same patient (or same Record ID) is replaced by this newer save
+    const q=this.queue().filter(x=>!((job.recId&&x.recId===job.recId)||(x.name===job.name&&x.edd===job.edd))); q.push(job); this.setQueue(q);
     tokP.then(()=>this.flush()).catch(()=>ehrToast("Saved on device; sign in to RHU Drive to upload.",true));
   },
   async list(){
@@ -3896,7 +3915,7 @@ const CLOUD={on:location.origin==="https://benbasilio.github.io",CID:"7139168701
     if(this.API_URL)return (await this.rpc("get",{fid:id})).data;
     return (await this.api(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`,{raw:true})).json();}
 };
-function paintSign(){const b=$("signBtn"); if(!b)return; const q=CLOUD.queue().length, ok=CLOUD.tok&&Date.now()<CLOUD.exp;
+function paintSign(){const b=$("signBtn"); if(VIEW&&typeof setView==="function"&&isAdmin()&&!$("editRecBtn"))setView(VIEW,VIEW_NEW); if(!b)return; const q=CLOUD.queue().length, ok=CLOUD.tok&&Date.now()<CLOUD.exp;
   const full=ok?`✓ ${CLOUD.email||"Signed in"}${q?` · ${q} to upload`:""}`:`Sign in to RHU Drive${q?` (${q} waiting)`:""}`;
   const short=ok?(q?`✓ · ${q}`:"✓ Drive"):(q?`Sign in · ${q}`:"Sign in");
   b.innerHTML=`<span class="sbFull">${esc(full)}</span><span class="sbShort">${esc(short)}</span>`; b.title=full;
