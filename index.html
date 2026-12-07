@@ -257,12 +257,13 @@ body.viewonly main .card{opacity:.96}
   #pvBody .pvAog:not(:empty)::before{content:"AOG "}#pvBody .pvSlot:not(:empty)::before{content:"ANC slot "}#pvBody .pvAog,#pvBody .pvSlot{font-size:13px;color:var(--muted);white-space:nowrap}
   /* past pregnancies: stacked mini-cards on phones */
   #pastWrap table,#pastWrap tbody{display:block}#pastWrap thead{display:none}
-  #pastBody tr{display:grid;grid-template-columns:44px 1fr;gap:6px 8px;align-items:center;padding:10px 0;border-bottom:.5px solid var(--line)}
+  #pastBody tr{display:grid;grid-template-columns:44px 1fr 104px;gap:6px 8px;align-items:center;padding:10px 0;border-bottom:.5px solid var(--line)}
   #pastBody td{border:0;padding:0;min-width:0!important}
   #pastBody td:nth-child(1){grid-row:1;grid-column:1}
-  #pastBody td:nth-child(2){grid-row:1;grid-column:2}
+  #pastBody td:nth-child(2){grid-row:1;grid-column:2/4}
   #pastBody td:nth-child(3){grid-row:2;grid-column:1/3}
-  #pastBody td:nth-child(4){grid-row:3;grid-column:1/3}
+  #pastBody td:nth-child(4){grid-row:2;grid-column:3}
+  #pastBody td:nth-child(5){grid-row:3;grid-column:1/4}
   #h1row #vdateWrap{font-size:0;margin:0}
   #h1row #vdate{padding:4px 8px;width:auto}
   .grid>label.f:has(#dob),.grid>label.f:has(#age),.grid>label.f:has(#pin){order:1}.grid>label.f:has(#sex){order:2}.grid>label.f:has(#phone){order:3}.grid>label.f:has(#brgy){order:4}
@@ -311,18 +312,6 @@ body.viewonly main .card{opacity:.96}
   --al-blu-bg:#EBF3FE; --al-blu-bd:#1976D2; --al-blu-ink:#123C74;
   --al-grn-bg:#EAF6EC; --al-grn-bd:#2E7D32; --al-grn-ink:#1B4D1E;
 }
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#000000; --card:#1C1C1E; --ink:#F5F5F7; --muted:#98989F; --line:rgba(255,255,255,.14);
-  --fill:#2C2C2E; --fill2:#3A3A3C; --tint:rgba(56,198,176,.16); --accent:#12806E; --accent-ink:#38C6B0; --accent-hover:#0E6B5C;
-  --ring:rgba(56,198,176,.36); --warn:#FF6961; --grabber:#636366;
-  --bar-glass:#1C1C1E; --jump-glass:#000000; --sheet-glass:#1C1C1E;
-  --pill-bg:#1C1C1E; --seg-on:#48484A; --card-shadow:0 0 0 .5px rgba(255,255,255,.1),0 2px 8px rgba(0,0,0,.35);
-  --al-red-bg:rgba(255,69,58,.15); --al-red-bd:#FF453A; --al-red-ink:#FFB4AE;
-  --al-amb-bg:rgba(255,159,10,.15); --al-amb-bd:#FF9F0A; --al-amb-ink:#FFD484;
-  --al-blu-bg:rgba(10,132,255,.15); --al-blu-bd:#0A84FF; --al-blu-ink:#A6D1FF;
-  --al-grn-bg:rgba(48,209,88,.15); --al-grn-bd:#30D158; --al-grn-ink:#9FF0B4;
-}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink)}
 /* tabular numbers on all clinical readings & dates */
@@ -338,7 +327,6 @@ header.top p{display:none}
 header #tools button.ghost{background:var(--tint)!important;color:var(--accent-ink);border:0;border-radius:999px;min-height:34px;padding:6px 13px}
 #unfN:not(:empty){background:var(--accent);color:#fff}
 #moreBtn{display:none}
-#themeBtn{display:grid;place-items:center;flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:var(--tint);color:var(--accent-ink)}
 #signBtn{border-radius:999px!important;background:var(--card)!important;color:var(--accent-ink)!important;box-shadow:0 0 0 .5px var(--line)}
 /* section pills */
 #jump{background:var(--jump-glass);border-bottom:0;justify-content:center;gap:6px;padding:8px 16px 10px}
@@ -377,8 +365,7 @@ button.ghost{background:var(--tint);color:var(--accent-ink)}
 button.small{padding:6px 12px;font-size:13px}
 @media (hover:hover) and (pointer:fine){
   button:not(:disabled):hover{background:var(--accent-hover)}
-  button.ghost:not(:disabled):hover,#themeBtn:hover{background:rgba(15,107,92,.18)!important}
-  html[data-theme="dark"] button.ghost:not(:disabled):hover,html[data-theme="dark"] #themeBtn:hover{background:rgba(56,198,176,.26)!important}
+  button.ghost:not(:disabled):hover{background:rgba(15,107,92,.18)!important}
 }
 /* yes/no and unit switches: iOS segmented control */
 .yn,.seg{display:inline-flex;gap:2px;padding:2px;background:var(--fill2);border-radius:9px;flex:none;vertical-align:middle}
@@ -449,7 +436,7 @@ details.grp .items .chk:last-child{border-bottom:0}
   body.compact header.top{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:10px}
   header.top .logo{height:32px}
   header.top .h1rest{display:none}
-  #moreBtn,#themeBtn{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--tint);color:var(--accent-ink);font-size:20px;line-height:1}
+  #moreBtn{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--tint);color:var(--accent-ink);font-size:20px;line-height:1}
   #tools{display:none!important}
   body.toolsOpen #tools{display:flex!important;position:absolute;top:calc(100% + 4px);right:12px;flex-direction:column;gap:6px;background:var(--sheet-glass);padding:8px;border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.22),0 0 0 .5px var(--line);z-index:40;min-width:190px}
   body.toolsOpen header #tools button.ghost{min-height:44px;justify-content:flex-start;text-align:left;width:100%}
@@ -489,7 +476,7 @@ td:has(>.dwrap){min-width:150px}
   background:radial-gradient(1100px 620px at 50% -12%,#dcebe6 0%,var(--bg) 62%);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,sans-serif;color:var(--ink);
   transition:opacity .28s var(--ease-out)}
-html[data-theme="dark"] #gate{background:radial-gradient(1100px 620px at 50% -12%,#0d2d27 0%,#000 62%)}
+html[data-theme="dark"] #gate{display:none}
 #gate.out{opacity:0;pointer-events:none}
 #gate .gcard{width:100%;max-width:400px;text-align:center;padding:44px 32px 28px;border-radius:26px;
   background:var(--sheet-glass);
@@ -577,12 +564,6 @@ body.dash-open #dashView{display:block}
 .db-al.p1{background:#FEF2F2;border-color:#FECACA} .db-al.p2{background:#FFF7ED;border-color:#FED7AA}
 .db-al.p3{background:#FFFBEB;border-color:#FDE68A} .db-al.p4{background:#FEFCE8;border-color:#FEF08A}
 .db-al.p5{background:#EFF6FF;border-color:#BFDBFE} .db-al.p6{background:#F0FDFA;border-color:#99F6E4}
-html[data-theme="dark"] .db-al.p1{background:rgba(239,68,68,.13);border-color:rgba(239,68,68,.35)}
-html[data-theme="dark"] .db-al.p2{background:rgba(249,115,22,.13);border-color:rgba(249,115,22,.35)}
-html[data-theme="dark"] .db-al.p3{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.35)}
-html[data-theme="dark"] .db-al.p4{background:rgba(234,179,8,.13);border-color:rgba(234,179,8,.35)}
-html[data-theme="dark"] .db-al.p5{background:rgba(59,130,246,.13);border-color:rgba(59,130,246,.35)}
-html[data-theme="dark"] .db-al.p6{background:rgba(20,184,166,.13);border-color:rgba(20,184,166,.35)}
 .db-al-top{display:flex;align-items:center;gap:6px;min-width:0;width:100%}
 .db-pbdg{font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;color:#fff;flex:none;letter-spacing:.02em}
 .db-pbdg.p1{background:#DC2626} .db-pbdg.p2{background:#EA580C} .db-pbdg.p3{background:#D97706}
@@ -595,12 +576,6 @@ html[data-theme="dark"] .db-al.p6{background:rgba(20,184,166,.13);border-color:r
 .db-tag.amb{background:#FEF3C7;color:#92400E} .db-tag.blu{background:#DBEAFE;color:#1E40AF}
 .db-tag.tel{background:#CCFBF1;color:#115E59} .db-tag.grn{background:#DCFCE7;color:#166534}
 .db-tag.gry{background:var(--fill2);color:var(--muted)}
-html[data-theme="dark"] .db-tag.red{background:rgba(239,68,68,.24);color:#FCA5A5}
-html[data-theme="dark"] .db-tag.org{background:rgba(249,115,22,.24);color:#FDBA74}
-html[data-theme="dark"] .db-tag.amb{background:rgba(245,158,11,.24);color:#FDE68A}
-html[data-theme="dark"] .db-tag.blu{background:rgba(59,130,246,.24);color:#93C5FD}
-html[data-theme="dark"] .db-tag.tel{background:rgba(20,184,166,.24);color:#5EEAD4}
-html[data-theme="dark"] .db-tag.grn{background:rgba(34,197,94,.24);color:#86EFAC}
 .db-al-rsn{font-size:12px;color:var(--muted);line-height:1.35;white-space:normal;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .db-al-more{width:100%;margin-top:10px;background:var(--fill)!important;color:var(--ink)!important;border-radius:10px;font-size:13px;font-weight:600;min-height:40px}
 .db-al-more svg{width:16px;height:16px;transition:transform 200ms var(--ease-out)}
@@ -620,15 +595,9 @@ html[data-theme="dark"] .db-tag.grn{background:rgba(34,197,94,.24);color:#86EFAC
 .db-rk.l1{background:#E8F5E9;color:#1B5E20} .db-rk.l2{background:#E3F2FD;color:#0D47A1}
 .db-rk.l3{background:#FFF8E1;color:#8D5A00} .db-rk.l4{background:#FFEBEE;color:#B71C1C}
 .db-rk.lu{background:var(--fill2);color:var(--muted)}
-html[data-theme="dark"] .db-rk.l1{background:rgba(48,209,88,.18);color:#86EFAC}
-html[data-theme="dark"] .db-rk.l2{background:rgba(10,132,255,.2);color:#93C5FD}
-html[data-theme="dark"] .db-rk.l3{background:rgba(255,214,10,.2);color:#FDE047}
-html[data-theme="dark"] .db-rk.l4{background:rgba(255,69,58,.22);color:#FCA5A5}
 .db-st{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap}
 .db-st.act{background:#E3F0EC;color:#0f6b5c} .db-st.dlv{background:#EDE9FE;color:#5B21B6}
 .db-st.oth{background:var(--fill2);color:var(--muted)}
-html[data-theme="dark"] .db-st.act{background:rgba(56,198,176,.18);color:#5EEAD4}
-html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE}
 .db-cards{display:none;flex-direction:column;gap:10px}
 .db-pcard{background:var(--fill);border:0;border-radius:12px;padding:12px 13px;text-align:left;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:7px;width:100%;align-items:stretch;justify-content:flex-start;min-height:0;box-shadow:inset 0 0 0 .5px var(--line)}
 .db-pcard:active{opacity:.88}
@@ -748,7 +717,7 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
 <div id="topbar"><header class="top"><img class="logo" alt="Bagac Prenatal Screening" src="data:image/png;base64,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"><div>
   <h1>Prenatal Screening<span class="h1rest"> — Bagac Rural Health Unit</span></h1><div class="barPt" id="barPt"></div>
   <p>DOH DC 2021-0005 classification · BIMSP levels of care (Safe Motherhood Module 2 v2) · BAPP preeclampsia checklist · EPDS (Tagalog).</p></div>
-<button type="button" class="ghost small cloudOnly hidden" id="dashBtn" aria-pressed="false" title="Open Pregnancy Tracker Dashboard"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="dbFull">Dashboard</span><span class="dbShort">Dash</span></button><button type="button" id="themeBtn" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button type="button" id="moreBtn" aria-label="More actions" aria-expanded="false">⋯</button><nav id="tools" aria-label="Patient"><button class="ghost small" id="newBtn">New Patient</button><button class="ghost small cloudOnly hidden" id="searchBtn">Search Patient</button><button class="ghost small" id="unfBtn">Unfinished visits <span id="unfN"></span></button><button class="ghost small" id="openBtn">Open saved file</button></nav>
+<button type="button" class="ghost small cloudOnly hidden" id="dashBtn" aria-pressed="false" title="Open Pregnancy Tracker Dashboard"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="dbFull">Dashboard</span><span class="dbShort">Dash</span></button><button type="button" id="moreBtn" aria-label="More actions" aria-expanded="false">⋯</button><nav id="tools" aria-label="Patient"><button class="ghost small" id="newBtn">New Patient</button><button class="ghost small cloudOnly hidden" id="searchBtn">Search Patient</button><button class="ghost small" id="unfBtn">Unfinished visits <span id="unfN"></span></button><button class="ghost small" id="openBtn">Open saved file</button></nav>
 <button type="button" class="cloudOnly hidden" id="signBtn" style="margin-left:auto;flex:none">Sign in to RHU Drive</button>
 </header>
 
@@ -911,7 +880,7 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
   <div class="calc" id="gpOut"></div>
   <div id="pastWrap" class="hidden" style="margin-top:10px">
     <table>
-      <thead><tr><th style="width:50px">Preg.</th><th style="width:160px">Date of delivery / abortion<br><span class="hint">MM/DD/YYYY or MM/YYYY</span></th><th style="width:150px">Manner</th><th>Feto-maternal complications</th></tr></thead>
+      <thead><tr><th style="width:50px">Preg.</th><th style="width:155px">Date of delivery / abortion<br><span class="hint">MM/DD/YYYY or MM/YYYY</span></th><th style="width:140px">Manner</th><th style="width:94px">Td doses</th><th>Feto-maternal complications</th></tr></thead>
       <tbody id="pastBody"></tbody>
     </table>
   </div>
@@ -968,9 +937,11 @@ html[data-theme="dark"] .db-st.dlv{background:rgba(167,139,250,.2);color:#DDD6FE
 <!-- 9 PRESCRIPTION -->
 <section class="card" id="s9">
   <h2><span class="n">9</span>Prescription</h2>
-  <div class="sub" id="tdWrap"><b>Td / Tdap doses received</b> <span id="tdSum"><span id="tdSumT"></span> <button type="button" class="ghost small" id="tdEdit">Edit</button></span> <span class="hint">all pregnancies, any facility; MM/DD/YYYY or MM/YYYY. None listed = no doses.</span>
+  <div class="sub" id="tdWrap"><b>Td / Tdap doses received</b> <span id="tdSum"><span id="tdSumT"></span> <button type="button" class="ghost small" id="tdEdit">Edit</button></span>
+    <div id="tdPastOut" class="hint" style="margin:4px 0"></div>
+    <div class="hint" style="margin:2px 0 4px"><b>This pregnancy</b> — enter dates to time 1st vs 2nd dose (MM/DD/YYYY):</div>
     <table><tbody id="tdBody"></tbody></table>
-    <button type="button" class="ghost small" id="tdAdd">+ Add dose</button><div id="tdOut" class="hint" style="margin-top:4px"></div></div>
+    <button type="button" class="ghost small" id="tdAdd">+ Add dose (this pregnancy)</button><div id="tdOut" class="hint" style="margin-top:4px"></div></div>
   <div class="sub" id="dwWrap"><b>Deworming</b> <span id="dwTxt" class="hint"></span>
     <span id="dwAsk" class="dwq hidden">Done in this pregnancy? <span class="yn"><label class="chk"><input type="radio" name="dwDone" value="1"> Yes</label><label class="chk"><input type="radio" name="dwDone" value="0"> No</label></span></span>
     <label class="f hidden" id="dwDateWrap" style="margin-top:6px">Date dewormed<input type="date" id="dwDate"></label></div>
@@ -1420,13 +1391,14 @@ function renderPast(){
     body.insertAdjacentHTML("beforeend",`<tr data-i="${i}"><td><b>G${i+1}</b></td><td><span class="dwrap"><input type="text" class="py" inputmode="numeric" placeholder="${matchMedia("(max-width:500px)").matches?"MM/YYYY":"MM/DD/YYYY"}">${CAL}</span><div class="hint pyerr"></div></td>
     <td><select class="pm"><option value="">—</option><option>SVD</option><option>CS</option><option>Abortion</option><option>Ectopic</option></select>
       <div class="pdc hidden" style="margin-top:4px"><select class="pdcv"><option value="">D&amp;C done?</option><option>D&amp;C done</option><option>No D&amp;C</option></select></div></td>
+    <td><select class="ptd" aria-label="Td doses received"><option value="0">0 Td</option><option value="1">1 Td</option><option value="2">2 Td</option><option value="3">3+ Td</option></select></td>
     <td><div class="row"><select class="pc" style="width:80px"><option>No</option><option>Yes</option></select><input type="text" class="pcs hidden" placeholder="Specify" style="flex:1"></div></td></tr>`);
   }
   while(body.children.length>n) body.lastElementChild.remove();
   $("pastWrap").classList.toggle("hidden",n===0);
 }
 function readPast(){
-  return [...$("pastBody").children].map(tr=>({raw:tr.querySelector(".py").value.trim(),pd:parseFlex(tr.querySelector(".py").value),manner:tr.querySelector(".pm").value,dc:tr.querySelector(".pdcv").value,comp:tr.querySelector(".pc").value,spec:tr.querySelector(".pcs").value.trim()}));
+  return [...$("pastBody").children].map(tr=>({raw:tr.querySelector(".py").value.trim(),pd:parseFlex(tr.querySelector(".py").value),manner:tr.querySelector(".pm").value,dc:tr.querySelector(".pdcv").value,td:Number(tr.querySelector(".ptd")&&tr.querySelector(".ptd").value)||0,comp:tr.querySelector(".pc").value,spec:tr.querySelector(".pcs").value.trim()}));
 }
 
 /* ===================== PREVIOUS VISITS + DOH 1-2-5 ANC SLOTS ===================== */
@@ -1460,7 +1432,8 @@ function buildTD(){$("tdBody").innerHTML=tdDoses.map((t,i)=>`<tr data-td="${i}">
 function tdEdit(e){const tr=e.target.closest("[data-td]"); if(!tr)return; const t=tdDoses[+tr.dataset.td]; if(e.target.classList.contains("tdd"))t.date=e.target.value.trim(); else if(e.target.classList.contains("tdt"))t.type=e.target.value;}
 $("tdEdit").onclick=()=>$("tdWrap").classList.remove("carried");
 function renderTD(C){
-  $("tdSumT").textContent=`Carried from ${CARRIED||"last visit"} · ${tdDoses.length?tdDoses.length+" dose"+(tdDoses.length>1?"s":"")+(tdDoses.at(-1).date?", last "+tdDoses.at(-1).type+" "+tdDoses.at(-1).date:""):"none recorded"}`;
+  $("tdSumT").textContent=`Carried from ${CARRIED||"last visit"} · ${C.tdN?C.tdN+" dose"+(C.tdN>1?"s":"")+(C.tdPrior?` (${C.tdPrior} past, ${C.tdThis} this preg)`:(tdDoses.length&&tdDoses.at(-1).date?", last "+tdDoses.at(-1).type+" "+tdDoses.at(-1).date:"")):"none recorded"}`;
+  if($("tdPastOut"))$("tdPastOut").textContent=C.past.length?`Past pregnancies (from Section 4 OB history): ${C.tdPrior} dose${C.tdPrior===1?"":"s"}${C.tdPriorParts&&C.tdPriorParts.length?` (${C.tdPriorParts.join(", ")})`:""}`:(C.tdPrior?`Past pregnancies: ${C.tdPrior} dose${C.tdPrior===1?"":"s"}`:"Past pregnancies: none (first pregnancy)");
   $("tdOut").textContent=C.pp?"":(C.tdDue==="Tdap"?`Tdap due now (27–36 weeks, every pregnancy): added to the prescription as dose ${C.tdN+1}.`
     :C.tdDue==="Td"?`Td${C.tdN+1} due now: added to the prescription.`:C.tdN>=5?"5 doses: lifetime protection. Tdap still due at 27–36 weeks.":"No Td due today (interval not yet reached).")+(C.tdWarn?" ⚠ "+C.tdWarn:"");
   const before=C.w!=null&&C.w<14;
@@ -1894,6 +1867,7 @@ function compute(){
     ["Past pregnancy table (manner of each)",C.past.every(p=>p.manner)],
     ["Past pregnancy table (date of each)",C.past.every(p=>p.pd&&p.pd.d&&!p.pd.bad)],
     ["Visit type",!!$("contact").value],
+    ["Visiting physician",!!C.doc],
     ["Blood pressure",C.sbp!=null&&C.dbp!=null],
     ...(C.needRepeat?[["Repeat BP (first reading ≥140/90 or <90/50)",false]]:[]),
     ...(C.w!=null&&C.w>=20?[["Fetal heart tone (from 20 weeks)",C.fht!=null]]:[]),
@@ -1906,6 +1880,7 @@ function compute(){
     const res=$("dlvRes").value, isAb=res==="Abortion", isLive=!res||/^Live birth/.test(res);
     req.splice(0,req.length,
       ["Date of birth",C.age!=null],
+      ["Visiting physician",!!C.doc],
       ["Blood pressure",C.sbp!=null&&C.dbp!=null],
       ...(C.needRepeat?[["Repeat BP (first reading ≥140/90 or <90/50)",false]]:[]),
       ["Date of delivery",!!C.dlv],
@@ -2169,14 +2144,23 @@ function compute(){
   /* ---- RX ---- */
   const rx=[]; C.notes=[]; C.tdWarn=""; C.ifaTo=C.caTo=null;
   // Td/Tdap record (Field Manual Step 8; DOH/WHO intervals; CDC/ACOG Tdap every pregnancy at 27-36 wk)
+  // Past pregnancies: summed from Section 4 OB history (.ptd per pregnancy, no dates needed); this pregnancy: dated rows in tdDoses
+  const pastTdSum=C.past.reduce((s,p)=>s+(p.td||0),0);
+  const pastTdParts=C.past.map((p,i)=>p.td?`G${i+1}: ${p.td}`:null).filter(Boolean);
   const TD=tdDoses.map(t=>({...t,pd:parseFlex(t.date)})).sort((a,b)=>((a.pd&&a.pd.d)||0)-((b.pd&&b.pd.d)||0));
-  const inThis=t=>!!(C.lmpEq&&t.pd&&t.pd.d&&t.pd.d>=C.lmpEq), lastD=TD.length&&TD[TD.length-1].pd?TD[TD.length-1].pd.d:null;
-  C.tdN=TD.length; C.tdThis=TD.filter(inThis).length; C.td2plus=TD.some((t,i)=>i>=1&&inThis(t)); C.tdapThis=TD.find(t=>t.type==="Tdap"&&inThis(t))||null;
-  C.tdList=TD.map((t,i)=>({n:i+1,type:t.type||"Td",date:t.date?(t.pd&&t.pd.d&&!t.pd.approx?mdy(t.pd.d):t.date):"Date not recorded",inThis:inThis(t)}));
+  const isPastRow=t=>!!(C.lmpEq&&t.pd&&t.pd.d&&t.pd.d<C.lmpEq);
+  const pastRowsN=TD.filter(isPastRow).length;
+  const curTD=TD.filter(t=>!isPastRow(t));
+  const priorTotal=pastTdSum+pastRowsN;
+  const lastCurD=curTD.length&&curTD[curTD.length-1].pd?curTD[curTD.length-1].pd.d:null;
+  C.tdPrior=priorTotal; C.tdPriorParts=pastTdParts; C.tdThis=curTD.length; C.tdN=priorTotal+curTD.length;
+  C.td2plus=(curTD.length>=1&&C.tdN>=2)||priorTotal>=5;
+  C.tdapThis=curTD.find(t=>t.type==="Tdap")||null;
+  C.tdList=curTD.map((t,i)=>({n:priorTotal+i+1,type:t.type||"Td",date:t.date?(t.pd&&t.pd.d&&!t.pd.approx?mdy(t.pd.d):t.date):"Date not recorded",inThis:true}));
   C.tdDue=null;
   if(!C.pp){ if(w!=null&&w>=27&&w<37&&!C.tdapThis)C.tdDue="Tdap";
-    else if(C.tdN<5&&(!lastD||dayDiff(C.vdate,lastD)>=[0,28,182,365,365][C.tdN]))C.tdDue="Td";
-    if(C.tdN===1&&lastD&&C.edd&&dayDiff(C.edd,lastD)<28+14)C.tdWarn="Td2 can no longer be given at least 2 weeks before the EDD (needs 4 weeks after Td1). Give it as soon as allowed.";}
+    else if(C.tdN<5&&(!curTD.length||!lastCurD||dayDiff(C.vdate,lastCurD)>=[0,28,182,365,365][C.tdN]))C.tdDue="Td";
+    if(C.tdN===1&&curTD.length&&lastCurD&&C.edd&&dayDiff(C.edd,lastCurD)<28+14)C.tdWarn="Td2 can no longer be given at least 2 weeks before the EDD (needs 4 weeks after Td1). Give it as soon as allowed.";}
   // deworming: albendazole 400 mg once, after the first trimester (Field Manual Step 8)
   C.dwFrom=C.lmpEq?new Date(C.lmpEq.getFullYear(),C.lmpEq.getMonth(),C.lmpEq.getDate()+98):null;
   C.dwDue=!C.pp&&!(w!=null&&w<14)&&radioVal("dwDone")==="0";
@@ -2278,14 +2262,15 @@ function render(){
   const flag={};
   if(C.lowBP){vs+=`<div class="alert red">BP ${C.bpU[0]}/${C.bpU[1]}: low (SBP below 90 or DBP below 50). ${C.pp?"Recheck BP immediately; evaluate for postpartum hemorrhage (PPH), sepsis, or dehydration.":"Lay her on her left side and recheck; look for bleeding, sepsis or dehydration."}</div>`;flag[C.sbp2!=null?"sbp2":"sbp"]="r";flag[C.sbp2!=null?"dbp2":"dbp"]="r";}
   if(C.tempC!=null&&C.tempC<35){vs+=`<div class="alert amber">Temperature ${C.tempC.toFixed(1)} °C: hypothermia. Warm her and recheck.</div>`;flag.temp="a";}
-  if(!C.pp&&C.fht!=null&&(C.fht<110||C.fht>160))flag.fht="r";
+  const fhtTyping=document.activeElement===$("fht")&&$("fht").value.trim().length<3;
+  if(!C.pp&&!fhtTyping&&C.fht!=null&&(C.fht<110||C.fht>160))flag.fht="r";
   if(C.spo2!=null&&C.spo2<95)flag.spo2="r";
   if(C.tempC!=null&&C.tempC>=38)flag.temp="a";
   if(C.rr!=null&&(C.rr<12||C.rr>24))flag.rr=C.rr<12?"r":"a";
   if(C.hr!=null&&(C.hr>110||C.hr<50))flag.hr="a";
   if(C.hypNow){const hi=C.sbp2!=null?["sbp2","dbp2"]:["sbp","dbp"];hi.forEach(k=>flag[k]=SEVBP(C)?"r":"a");}
   ["sbp","dbp","sbp2","dbp2","hr","rr","temp","spo2","fht"].forEach(k=>{const el=k==="sbp"||k==="dbp"?$("bp"):k==="sbp2"||k==="dbp2"?$("bp2"):$(k); if(k==="dbp"||k==="dbp2")return; const f=flag[k]||flag[k.replace("s","d")]; el.style.outline=f?`2px solid ${f==="r"?"#c62828":"#e0a800"}`:"";});
-  if(!C.pp&&C.fht!=null&&(C.fht<110||C.fht>160)) vs+=`<div class="alert red">FHT ${C.fht} bpm is outside 110–160: same-day fetal assessment.</div>`;
+  if(!C.pp&&!fhtTyping&&C.fht!=null&&(C.fht<110||C.fht>160)) vs+=`<div class="alert red">FHT ${C.fht} bpm is outside 110–160: same-day fetal assessment.</div>`;
   if(C.spo2!=null&&C.spo2<95) vs+=`<div class="alert red">SpO₂ ${C.spo2}%: below 95%. Sit upright, oxygen; consider pulmonary edema.</div>`;
   if(C.tempC!=null&&C.tempC>=38) vs+=`<div class="alert amber">Temperature ${C.tempC.toFixed(1)} °C: ${C.pp?"postpartum fever. Rule out puerperal sepsis / endometritis, mastitis, wound infection, or UTI.":"fever. Look for infection (UTI, chorioamnionitis, dengue)."}</div>`;
   if(C.rr!=null&&C.rr<12) vs+=`<div class="alert red">RR ${C.rr}/min: below 12. If on MgSO₄, withhold and suspect toxicity.</div>`;
@@ -2449,16 +2434,16 @@ function render(){
   renderEm(C); renderRef(C); updateNav(C); applyView();
   // summary
   $("summary").value=summaryText(C);
-  // Pop-up alerts (interactive entry only; once per trigger)
+  // Pop-up alerts (interactive entry only; once per trigger; never interrupt while still typing in FHT / SpO2)
   if(!RESTORING){
     const pops=[];
     const abnFht=!C.pp&&C.fht!=null&&(C.fht<110||C.fht>160);
     if(!abnFht) POP_SEEN.fht=false;
-    else if(C.groupsDone.every(Boolean)&&!POP_SEEN.fht){ POP_SEEN.fht=true; pops.push("FHT abnormal; if with decreased fetal movements, refer as urgent for fetal surveillance."); }
+    else if(document.activeElement!==$("fht")&&C.groupsDone.every(Boolean)&&!POP_SEEN.fht){ POP_SEEN.fht=true; pops.push("FHT abnormal; if with decreased fetal movements, refer as urgent for fetal surveillance."); }
     const lowO2=C.spo2!=null&&C.spo2<95;
     const allVitals=C.sbp!=null&&C.dbp!=null&&C.hr!=null&&C.rr!=null&&C.tempRaw!=null&&C.spo2!=null;
     if(!lowO2) POP_SEEN.spo2=false;
-    else if(allVitals&&!POP_SEEN.spo2){ POP_SEEN.spo2=true; pops.push("Support with O2 until stable; refer as either emergency or urgent depending on the presentation"); }
+    else if(document.activeElement!==$("spo2")&&allVitals&&!POP_SEEN.spo2){ POP_SEEN.spo2=true; pops.push("Support with O2 until stable; refer as either emergency or urgent depending on the presentation"); }
     if(pops.length&&$("modal").classList.contains("hidden")) alertMsg(pops.join("\n\n"));
   }
 }
@@ -2745,8 +2730,9 @@ function refBlocks(){
   }
   // Td doses received (after Visit history, before Current prescription)
   B.push({t:"h",text:"Td doses received"});
-  if(C.tdList&&C.tdList.length){
-    B.push({t:"table",head:["Dose","Vaccine","Date given"],widths:[0.8,1.5,5.2],rows:C.tdList.map(t=>[`#${t.n}`,t.type,t.date+(t.inThis?" (this pregnancy)":"")])});
+  if(C.tdPrior>0||(C.tdList&&C.tdList.length)){
+    if(C.tdPrior>0) B.push(kv("Past pregnancies",`${C.tdPrior} Td dose${C.tdPrior>1?"s":""}${C.tdPriorParts&&C.tdPriorParts.length?` (${C.tdPriorParts.join(", ")})`:""}${C.tdPrior>=5?" — lifetime protection":""}`));
+    if(C.tdList&&C.tdList.length) B.push({t:"table",head:["Dose","Vaccine","Date given (this pregnancy)"],widths:[0.8,1.5,5.2],rows:C.tdList.map(t=>[`#${t.n}`,t.type,t.date])});
     const tdSum=C.pp?`Total recorded: ${C.tdN} dose${C.tdN>1?"s":""}`:`Total: ${C.tdN} dose${C.tdN>1?"s":""} (${C.tdThis} in this pregnancy)${C.tdapThis?" · Tdap given this pregnancy":""}${C.tdDue?` · ${C.tdDue==="Tdap"?"Tdap":"Td"+(C.tdN+1)} due today`:C.tdN>=5?" · 5+ doses (lifetime Td protection)":""}`;
     B.push({t:"p",text:tdSum});
   } else {
@@ -2835,12 +2821,12 @@ function refPDFRun(k,mode,plan){
   const need=h=>{if(!meas&&y+h>bot)newPage();};
   const para=(txt,bold,ind=0)=>{doc.setFont("helvetica",bold?"bold":"normal");doc.splitTextToSize(txt,CW-ind).forEach(l=>{need(LH);doc.text(l,M+ind,y);y+=LH;});};
   const table=(head,rows,widths)=>{const tot=widths.reduce((a,b)=>a+b,0), ws=widths.map(w=>w/tot*CW);
-    const rowH=(cells,bold)=>{doc.setFont("helvetica",bold?"bold":"normal");fs(9);const ls=cells.map((c,i)=>doc.splitTextToSize(String(c),ws[i]-0.1));return [ls,Math.max(...ls.map(l=>l.length))*0.16*k+0.08*k];};
-    const draw=([ls,h])=>{let x=M; ls.forEach((l,i)=>{doc.rect(x,y,ws[i],h);doc.text(l,x+0.05,y+0.15*k);x+=ws[i];}); y+=h;};
-    const hd=rowH(head,true); need(hd[1]+0.3*k); draw(hd);
-    rows.forEach(r=>{const rr=rowH(r,false); if(!meas&&y+rr[1]>bot){newPage(); rowH(head,true); draw(rowH(head,true)); doc.setFont("helvetica","normal");fs(9);} draw(rr);}); // table head repeats on a new page
-    y+=0.06*k; fs(10);};
-  const gridRow=r=>{const ws=CW/3;fs(9);doc.setFont("helvetica","normal");const ls=r.map(([kk,v])=>doc.splitTextToSize(`${kk}: ${v||"—"}`,ws-0.1));const h=Math.max(...ls.map(l=>l.length))*0.16*k+0.08*k;need(h);let x=M;ls.forEach(l=>{doc.rect(x,y,ws,h);doc.text(l,x+0.05,y+0.15*k);x+=ws;});y+=h;fs(10);};
+    const rowH=(cells,bold)=>{doc.setFont("helvetica",bold?"bold":"normal");fs(9);const ls=cells.map((c,i)=>doc.splitTextToSize(String(c),ws[i]-0.1));return [ls,Math.max(...ls.map(l=>l.length))*0.16*k+0.1*k];};
+    const draw=([ls,h],bold)=>{doc.setFont("helvetica",bold?"bold":"normal");fs(9);doc.setLineWidth(0.008);let x=M; ls.forEach((l,i)=>{doc.rect(x,y,ws[i],h);doc.text(l,x+0.05,y+0.15*k);x+=ws[i];}); y+=h;};
+    const hd=rowH(head,true); need(hd[1]+0.3*k); draw(hd,true);
+    rows.forEach(r=>{const rr=rowH(r,false); if(!meas&&y+rr[1]>bot){newPage(); draw(rowH(head,true),true);} draw(rr,false);}); // table head repeats on a new page
+    y+=LH+0.04*k; doc.setFont("helvetica","normal"); fs(10);};
+  const gridRow=r=>{const ws=CW/3;fs(9);doc.setFont("helvetica","normal");const ls=r.map(([kk,v])=>doc.splitTextToSize(`${kk}: ${v||"—"}`,ws-0.1));const h=Math.max(...ls.map(l=>l.length))*0.16*k+0.1*k;need(h);doc.setFont("helvetica","normal");fs(9);doc.setLineWidth(0.008);let x=M;ls.forEach(l=>{doc.rect(x,y,ws,h);doc.text(l,x+0.05,y+0.15*k);x+=ws;});y+=h;fs(10);};
   const block=b=>{
     if(b.t==="to"){fs(11);para(b.text,true);fs(10);y+=0.02*k;}
     else if(b.t==="meta"){para(b.text,false);y+=LH;}
@@ -2854,7 +2840,7 @@ function refPDFRun(k,mode,plan){
     else if(b.t==="p")para(b.text,false);
     else if(b.t==="list")b.items.forEach((it,i)=>{const t=typeof it==="string"?it:it.t;doc.setFont("helvetica","normal");const ls=doc.splitTextToSize(t,CW-0.3);need(LH*ls.length);doc.text(`${i+1}.`,M+0.05,y);ls.forEach(l=>{doc.text(l,M+0.3,y);y+=LH;});
       if(it.start){need(LH);doc.setFont("helvetica","bold");doc.setTextColor(192,0,0);doc.text(it.start,M+0.3,y);y+=LH;doc.setTextColor(0,0,0);doc.setFont("helvetica","normal");}});
-    else if(b.t==="grid"){chunk(b.items,3).forEach(gridRow);y+=0.06*k;}
+    else if(b.t==="grid"){chunk(b.items,3).forEach(gridRow);y+=LH+0.04*k;}
     else if(b.t==="table")table(b.head,b.rows,b.widths||(b.head.length===3?[3,3,1.4]:b.head.length===4?[1,1.4,1.6,3]:[0.9,2.6,2.6,0.9,1.6]));
     else if(b.t==="sig"){y+=0.4*k;need(0.75);fs(10);const sl=[[C.doc.name,"bold"],[`Lic. No. ${C.doc.lic}`,"normal"],[C.doc.title||"Rural Health Physician","normal"]];
       const bw=Math.max(2.4,...sl.map(([t,f])=>{doc.setFont("helvetica",f);return doc.getTextWidth(t)})), sx=W-M-bw;
@@ -3155,7 +3141,7 @@ async function savePDF(){
 
 /* ===================== SECTION JUMP BAR + FOLDING ===================== */
 // Which section each required item belongs to (labels from the COMPLETENESS list in compute()).
-const REQ_SEC=l=>/^Age|^Date of birth|^Visit type|^ANC Contact/.test(l)?"s1":/^Date of delivery|^Place of delivery|^Birth attendant|^Mode of delivery|^Outcome/.test(l)?"sDlv":/Blood pressure|Repeat BP|Fetal heart|Height and weight/.test(l)?"s2":/^LMP|eUTZ/.test(l)?"s3":/^G and T-P|Past pregnancy/.test(l)?"s4":/^Risk factors/.test(l)?"s5":/^Uterine|^Lochia|^Perineal|^Breasts|^Pallor|^Urination|^Family planning|^Newborn|^Postpartum danger/.test(l)?"sPP":/^Labs/.test(l)?"s7":/^Deworming/.test(l)?"s9":/EPDS|Abuse/.test(l)?"epdsCard":null;
+const REQ_SEC=l=>/^Age|^Date of birth|^Visit type|^Visiting physician|^ANC Contact/.test(l)?"s1":/^Date of delivery|^Place of delivery|^Birth attendant|^Mode of delivery|^Outcome/.test(l)?"sDlv":/Blood pressure|Repeat BP|Fetal heart|Height and weight/.test(l)?"s2":/^LMP|eUTZ/.test(l)?"s3":/^G and T-P|Past pregnancy/.test(l)?"s4":/^Risk factors/.test(l)?"s5":/^Uterine|^Lochia|^Perineal|^Breasts|^Pallor|^Urination|^Family planning|^Newborn|^Postpartum danger/.test(l)?"sPP":/^Labs/.test(l)?"s7":/^Deworming/.test(l)?"s9":/EPDS|Abuse/.test(l)?"epdsCard":null;
 const FOLDABLE=["s1","sDlv","s2","sPP","s3","s4","s5","s6","s7"]; // emergency, referral and screening never fold
 const SECS=[...document.querySelectorAll("main>section.card")];
 const SEC_NAME={s1:"Patient",sDlv:"Delivery",s2:"Vitals",sPP:"Postpartum",s3:"Dating",s4:"OB",s5:"Risk",s6:"BAPP",s7:"Labs",s8:"Request",s9:"Rx",emCard:"Emergency",refCard:"Referral",epdsCard:"EPDS",s11:"Summary"};
@@ -3290,18 +3276,6 @@ $("printRef").onclick=openRef;
 const setSheet=open=>{document.body.classList.toggle("sheet-open",open);$("mbar").setAttribute("aria-expanded",String(open));};
 $("mbar").onclick=()=>setSheet(!document.body.classList.contains("sheet-open"));
 $("sheetScrim").onclick=()=>setSheet(false);
-// Light / Dark Mode toggle (Apple HIG; saved per device)
-const THEME_KEY="prenatalTheme";
-const SUN_ICO='<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-const MOON_ICO='<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-function applyTheme(t){
-  const dark=t==="dark";
-  document.documentElement.dataset.theme=dark?"dark":"light";
-  const b=$("themeBtn"); if(b){b.innerHTML=dark?SUN_ICO:MOON_ICO; const lbl=dark?"Switch to Light Mode":"Switch to Dark Mode"; b.setAttribute("aria-label",lbl); b.title=lbl;}
-  const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=dark?"#000000":"#0f6b5c";
-}
-(()=>{let t="light";try{t=localStorage.getItem(THEME_KEY)||"light";}catch(e){} applyTheme(t);})();
-$("themeBtn").onclick=()=>{const nxt=document.documentElement.dataset.theme==="dark"?"light":"dark"; try{localStorage.setItem(THEME_KEY,nxt);}catch(e){} applyTheme(nxt);};
 // Escape closes open drawer, modal, bottom sheet, or overflow menu
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
   if($("dashDrawer")&&$("dashDrawer").classList.contains("open")) dashCloseDrawer();
@@ -3583,16 +3557,20 @@ function visitRow(v,recId){const bp=x=>(String(x||"").match(/(\d+)\s*\/\s*(\d+)/
 
 // iPhone/iPad Safari tab, not the installed app: it has its own storage, so no device-only saves there
 const IOS_BROWSER=(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&!(navigator.standalone||matchMedia("(display-mode: standalone)").matches);
+const AUTH_KEY="prenatalAuth";
 const CLOUD={on:location.origin==="https://benbasilio.github.io",CID:"713916870176-iucah2it41567v5h9mpg6ffsp75rfo24.apps.googleusercontent.com",
   API_URL:"https://script.google.com/macros/s/AKfycbx8uQWgtRn7O2kJODKSpMCBKD8oqzRAHMSo-KKgF2q_8HlSXOks7HZHvFRoOH8E5Bfo/exec",
   tok:null,exp:0,tc:null,email:"",reselect:false,
+  saveAuth(){try{if(this.tok&&this.exp>Date.now())localStorage.setItem(AUTH_KEY,JSON.stringify({tok:this.tok,exp:this.exp,email:this.email||""}));else localStorage.removeItem(AUTH_KEY);}catch(e){}},
+  loadAuth(){try{const a=JSON.parse(localStorage.getItem(AUTH_KEY)||"null"); if(a&&a.tok&&a.exp>Date.now()+60e3){this.tok=a.tok;this.exp=a.exp;this.email=a.email||"";return true;} localStorage.removeItem(AUTH_KEY);}catch(e){} return false;},
+  clearAuth(){this.tok=null;this.exp=0;this.email="";try{localStorage.removeItem(AUTH_KEY);}catch(e){} paintSign();},
   token(skipWho){ // must be called inside the click, before any await, so the Google pop-up is allowed
     if(this.tok&&Date.now()<this.exp-60e3)return Promise.resolve(this.tok);
     if(!window.google||!google.accounts||!google.accounts.oauth2)return Promise.reject(new Error("offline"));
     const scope=this.API_URL?"openid email":"https://www.googleapis.com/auth/drive.file";
     if(!this.tc)this.tc=google.accounts.oauth2.initTokenClient({client_id:this.CID,scope,callback:()=>{}});
     const pr=this.reselect?"select_account":""; this.reselect=false;
-    return new Promise((ok,no)=>{this.tc.callback=r=>{if(r.error)return no(new Error(r.error));this.tok=r.access_token;this.exp=Date.now()+r.expires_in*1000;this.email="";paintSign();if(!this.API_URL){this.who();setTimeout(()=>this.flush(),0);}else if(!skipWho){this.who().catch(()=>{});}ok(this.tok);};
+    return new Promise((ok,no)=>{this.tc.callback=r=>{if(r.error)return no(new Error(r.error));this.tok=r.access_token;this.exp=Date.now()+r.expires_in*1000;this.email="";this.saveAuth();paintSign();if(!this.API_URL){this.who();setTimeout(()=>this.flush(),0);}else if(!skipWho){this.who().catch(()=>{});}ok(this.tok);};
       this.tc.error_callback=e=>no(new Error(e.type||"signin"));this.tc.requestAccessToken({prompt:pr});});
   },
   async rpc(action,payload){
@@ -3601,7 +3579,7 @@ const CLOUD={on:location.origin==="https://benbasilio.github.io",CID:"7139168701
     let j; try{j=await r.json();}catch(_){throw new Error("Could not reach the RHU sync service. Try again.");}
     if(!j||!j.ok){
       const err=new Error((j&&j.error)||"Request failed"); err.code=j&&j.code;
-      if(err.code==="UNAUTH"){this.tok=null;this.exp=0;paintSign();}
+      if(err.code==="UNAUTH"){this.clearAuth();}
       throw err;
     }
     return j;
@@ -3614,16 +3592,17 @@ const CLOUD={on:location.origin==="https://benbasilio.github.io",CID:"7139168701
       try{
         const a=await this.rpc("whoami");
         this.email=a.email||"";
+        this.saveAuth();
         if(a.site){SITE=a.site; try{localStorage.setItem("prenatalSite",JSON.stringify({last:SITE}))}catch(e){} render();}
         paintSign();
         setTimeout(()=>this.flush(),0);
         return a;
       }catch(e){
-        if(e.code==="FORBIDDEN"||e.code==="UNAUTH"){this.tok=null;this.exp=0;this.email="";this.reselect=true;paintSign();}
+        if(e.code==="FORBIDDEN"||e.code==="UNAUTH"){this.reselect=true;this.clearAuth();}
         throw e;
       }
     }
-    try{const a=await this.api("https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)");this.email=a.user.emailAddress;}catch(e){} paintSign(); if(this.email)siteFromEmail(this.email).catch(()=>{});
+    try{const a=await this.api("https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)");this.email=a.user.emailAddress;this.saveAuth();}catch(e){} paintSign(); if(this.email)siteFromEmail(this.email).catch(()=>{});
   },
   q(s){return encodeURIComponent(s);},
   async folder(name,parent){const p=parent||"root", ck=`${p}/${name}`; this._fc=this._fc||{}; if(this._fc[ck])return this._fc[ck];
@@ -4001,6 +3980,8 @@ async function checkMatch(){
   $("mSheet").onclick=async e=>{const b=e.target.closest("[data-ret]"); if(!b)return; b.disabled=true; DIRTY=false; try{await loadDrive(b.dataset.ret); closeModal(); $("mSheet").onclick=null;}catch(err){b.disabled=false; ehrToast("Could not open: "+err.message,true);}};
 }
 $("name").addEventListener("change",checkMatch);
+$("fht").addEventListener("blur",()=>render());
+$("spo2").addEventListener("blur",()=>render());
 function closeModal(){LAST_PDF=null;LAST_PDF_KEY="";$("modal").classList.add("hidden");$("modal").classList.remove("drive");$("mClose").textContent="Close";$("mSheet").onclick=null;}
 if(CLOUD.on){
   document.querySelectorAll(".cloudOnly").forEach(x=>x.classList.remove("hidden"));
@@ -4012,7 +3993,9 @@ if(CLOUD.on){
   const gateOffBtn=()=>$("gateOff").classList.toggle("hidden",navigator.onLine);
   const gateShow=()=>{if(!gate.classList.contains("hidden"))return; $("gateErr").textContent=""; gateOffBtn(); gate.classList.remove("hidden","out"); $("gateGo").focus();};
   const gateHide=()=>{gate.classList.add("out"); setTimeout(()=>gate.classList.add("hidden"),300);};
-  gate.classList.remove("hidden"); gateOffBtn();
+  const restoredAuth=CLOUD.loadAuth();
+  if(!restoredAuth){ gate.classList.remove("hidden"); gateOffBtn(); }
+  else { paintSign(); setTimeout(()=>CLOUD.flush(),0); }
   $("gateGo").onclick=()=>{const b=$("gateGo"); b.disabled=true; $("gateErr").textContent="";
     CLOUD.token(true).then(()=>CLOUD.API_URL?CLOUD.who():null).then(()=>{offlineOK=false; gateHide(); if(linkOpen)linkOpen(); else checkMatch(); /* EHR patient loaded while signed out */})
       .catch(e=>{const off=e.message==="offline"||!navigator.onLine; $("gateErr").textContent=off?"No internet connection.":(e.code==="FORBIDDEN"||e.code==="UNAUTH")?e.message:"Sign-in did not complete. Try again.";
@@ -4028,7 +4011,7 @@ if(CLOUD.on){
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){} // keep the waiting list from being evicted
   // link from the Tracker sheet: ?open=<Drive file id>&rec=<Record ID>; signing in needs a tap, so offer a button
   const P=new URLSearchParams(location.search), fid=P.get("open"), rec=P.get("rec")||""; let linkOpen=null; // gate sign-in opens the linked record too
-  if(!fid&&P.get("view")==="dashboard") linkOpen=()=>dashOpen();
+  if(!fid&&P.get("view")==="dashboard"){linkOpen=()=>dashOpen(); if(restoredAuth)linkOpen();}
   if(IOS_BROWSER||fid){const bn=document.createElement("div");bn.className="alert amber";bn.id="linkBar";bn.style.cssText="margin:8px auto;max-width:1280px;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
     bn.innerHTML=(IOS_BROWSER?`<span style="flex:1 1 100%"><b>Opened in Safari, not the installed app.</b> If you have the Prenatal Screening app on this phone, ${rec?"copy the Record ID, open the app, and choose <b>Open from Drive</b> to search for it there.":"open it there instead; to load a record, choose <b>Open from Drive</b> and search its Record ID."}</span>`:"")+
       (rec?`<span>Record ID: <b id="linkRec">${esc(rec)}</b></span><button class="ghost small" id="linkCopy">Copy</button>`:"")+(fid?`<span style="flex:1"></span><button class="small" id="linkGo">Open her record</button>`:"");
